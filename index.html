@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1424">
+<title>Lago de los cisnes · Para Ariadna</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noche:#0e1424; --noche2:#18223c; --azul:#a9c7e8; --rosa:#f4c6d0; --rosa2:#d98aa0;
+  --crema:#fbf3e6; --oro:#d9b96e; --oro2:#f0dca0; --tinta:#2b2440;
+  --cursiva:'Great Vibes','Brush Script MT',cursive;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Lato',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);font-size:16px;line-height:1.55;color:var(--crema);background:var(--noche);min-height:100vh;min-height:100dvh;overflow-x:hidden}
+body.lock{overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--oro2);outline-offset:3px;border-radius:8px}
+
+/* ===== Escenario de fondo ===== */
+#stage{position:fixed;inset:0;z-index:0;overflow:hidden;
+  background:radial-gradient(120% 80% at 50% 0%,#2a3a66 0%,#18223c 45%,#0e1424 100%)}
+#stars{position:absolute;inset:0}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.5;animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.9;transform:scale(1.2)}}
+.chandelier{position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(300px,64vw);opacity:.95;filter:drop-shadow(0 0 18px rgba(240,220,160,.35))}
+.flame{animation:fl 2.6s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes fl{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.15,1.25)}}
+#lake{position:absolute;left:0;right:0;bottom:0;height:20vh;min-height:120px;
+  background:linear-gradient(180deg,rgba(169,199,232,0) 0%,rgba(169,199,232,.16) 40%,rgba(217,138,160,.18) 100%)}
+.ripple{position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:rp 7s ease-in-out infinite}
+@keyframes rp{0%,100%{transform:scaleX(.5);opacity:.2}50%{transform:scaleX(1);opacity:.6}}
+.swan{position:absolute;bottom:6vh;width:110px;animation:glide linear infinite}
+.swan svg{width:100%;height:auto;display:block;animation:bob 4s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+.swan.s1{animation-duration:90s;bottom:7vh}
+.swan.s2{animation-duration:130s;animation-delay:-50s;width:78px;bottom:3.5vh;opacity:.85}
+@keyframes glide{from{left:-160px}to{left:calc(100% + 160px)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.petal{position:absolute;top:-30px;width:12px;height:16px;background:linear-gradient(135deg,#f9d6df,#e9a3b8);border-radius:70% 0 70% 0;opacity:.0;animation:fall linear infinite}
+@keyframes fall{0%{transform:translate3d(0,-30px,0) rotate(0);opacity:0}8%{opacity:.8}100%{transform:translate3d(var(--dx),108vh,0) rotate(540deg);opacity:.0}}
+
+/* ===== Bienvenida ===== */
+#welcome{position:fixed;inset:0;z-index:50;display:grid;place-items:center;text-align:center;padding:24px;background:var(--noche)}
+#welcome .panel{position:absolute;top:0;bottom:0;width:50.5%;z-index:2;transition:transform 1.6s cubic-bezier(.65,.05,.25,1);
+  background:
+   linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.07) 12%,rgba(0,0,0,.3) 24%,rgba(255,255,255,.06) 36%,rgba(0,0,0,.32) 48%,rgba(255,255,255,.07) 60%,rgba(0,0,0,.3) 72%,rgba(255,255,255,.06) 84%,rgba(0,0,0,.35)),
+   #8c1428}
+#welcome .pl{left:0;box-shadow:inset -18px 0 30px rgba(0,0,0,.35);border-right:3px solid var(--oro)}
+#welcome .pr{right:0;box-shadow:inset 18px 0 30px rgba(0,0,0,.35);border-left:3px solid var(--oro)}
+#welcome{transition:background 1.4s ease}
+#welcome.open{background:transparent;pointer-events:none}
+#welcome.open .pl{transform:translateX(-102%)}
+#welcome.open .pr{transform:translateX(102%)}
+#welcome .valance{position:absolute;top:0;left:0;right:0;height:9vh;min-height:50px;z-index:3;background:#6d0f1f;border-bottom:4px solid var(--oro);
+  box-shadow:0 8px 20px rgba(0,0,0,.45);transition:opacity 1s .9s}
+#welcome.open .valance{opacity:0}
+#welcome .inner{position:relative;z-index:4;max-width:560px;transition:opacity .6s,transform 1s;padding-top:6vh}
+#welcome.open .inner{opacity:0;transform:scale(.96)}
+#welcome .wcard{position:relative;z-index:4;background:rgba(14,20,36,.78);border:1px solid rgba(217,185,110,.55);border-radius:26px;padding:34px 26px 30px;backdrop-filter:blur(4px);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#welcome.open .wcard{opacity:0;transition:opacity .5s}
+.kicker{font-family:var(--serif);font-style:italic;letter-spacing:.12em;text-transform:uppercase;font-size:.9rem;color:var(--oro2)}
+h1.title{font-family:var(--cursiva);font-weight:400;font-size:clamp(2.8rem,10vw,4.6rem);line-height:1.05;color:var(--oro2);text-shadow:0 0 24px rgba(240,220,160,.35);margin:6px 0 2px}
+.sub{font-family:var(--serif);font-size:1.35rem;color:var(--rosa);margin-bottom:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 26px;border-radius:999px;font-weight:700;letter-spacing:.03em;
+  color:#3a2430;background:linear-gradient(135deg,#f8e2a8,#d9b96e);box-shadow:0 6px 20px rgba(217,185,110,.35);text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(217,185,110,.5)}
+.btn:active{transform:translateY(0)}
+.btn.ghost{background:rgba(255,255,255,.07);color:var(--crema);border:1px solid rgba(217,185,110,.55);box-shadow:none}
+.btn.rose{background:linear-gradient(135deg,#f9d6df,#e59ab0);color:#40202c;box-shadow:0 6px 20px rgba(229,154,176,.35)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btn.sm{min-height:42px;padding:8px 18px;font-size:.92rem}
+
+/* ===== Calendario ===== */
+#app{position:relative;z-index:2;display:none;max-width:1040px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 18px 90px}
+#app.show{display:block;animation:fadeIn 1.2s both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+header.top{text-align:center;padding:calc(min(300px,64vw)*.68) 0 14px}
+header.top h1{font-family:var(--cursiva);font-weight:400;font-size:clamp(2.4rem,8vw,3.8rem);color:var(--oro2);line-height:1.1;text-shadow:0 0 22px rgba(240,220,160,.3)}
+header.top p.s{font-family:var(--serif);font-size:1.25rem;color:var(--rosa)}
+.progress{margin:14px auto 0;max-width:340px}
+.progress .bar{height:6px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.progress .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rosa2),var(--oro));border-radius:99px;transition:width 1s}
+.progress small{display:block;margin-top:6px;font-size:.88rem;color:rgba(251,243,230,.8)}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+@media(min-width:640px){#grid{grid-template-columns:repeat(7,1fr);gap:14px}}
+.cell{position:relative;aspect-ratio:1/1.12;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(217,185,110,.45);
+  box-shadow:0 8px 22px rgba(0,0,0,.28);backdrop-filter:blur(3px);transition:transform .25s,box-shadow .25s,border-color .25s;overflow:hidden}
+.cell:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.cell .n{font-family:var(--cursiva);font-size:2.3rem;line-height:1;color:var(--oro2)}
+.cell .ic{font-size:1.25rem;line-height:1}
+.cell .mes{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(251,243,230,.65)}
+.cell.locked{opacity:.58}
+.cell.locked .n{color:rgba(251,243,230,.7)}
+.cell.opened{border-color:var(--rosa2);background:linear-gradient(160deg,rgba(244,198,208,.22),rgba(255,255,255,.05))}
+.cell.opened::after{content:"✓";position:absolute;top:6px;right:9px;font-size:.85rem;color:var(--rosa);font-weight:700}
+.cell.today{border-color:var(--oro2);animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(240,220,160,.0),0 8px 22px rgba(0,0,0,.28)}50%{box-shadow:0 0 22px 3px rgba(240,220,160,.45),0 8px 22px rgba(0,0,0,.28)}}
+.cell.gift{background:linear-gradient(160deg,rgba(217,185,110,.3),rgba(217,138,160,.18))}
+.cell.shake{animation:shake .45s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.note{margin-top:22px;text-align:center;font-family:var(--serif);font-style:italic;font-size:1.2rem;color:var(--rosa)}
+#count{margin-top:6px;text-align:center;color:var(--oro2);font-family:var(--serif);font-size:1.25rem}
+footer.f{margin-top:34px;text-align:center;font-family:var(--cursiva);font-size:1.7rem;color:var(--oro2)}
+
+/* ===== Música ===== */
+#musicBtn{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;z-index:60;width:46px;height:46px;border-radius:50%;
+  background:rgba(14,20,36,.72);border:1px solid rgba(217,185,110,.6);display:grid;place-items:center;font-size:1.2rem;backdrop-filter:blur(4px)}
+#musicBtn[aria-pressed="true"]{background:linear-gradient(135deg,#f8e2a8,#d9b96e);color:#3a2430}
+
+/* ===== Modal ===== */
+#overlay{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(6,9,18,.72);backdrop-filter:blur(5px)}
+#overlay.show{display:flex;animation:ov .35s both}
+@keyframes ov{from{opacity:0}to{opacity:1}}
+.card{position:relative;width:100%;max-width:580px;max-height:92vh;max-height:92dvh;overflow:auto;border-radius:26px;padding:30px 24px 26px;color:var(--tinta);
+  background:linear-gradient(180deg,#fff9ef,#f8e9dc);border:2px solid var(--oro);box-shadow:0 30px 80px rgba(0,0,0,.55);animation:pop .55s cubic-bezier(.2,1.2,.3,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.88) translateY(18px)}to{opacity:1;transform:none}}
+.card .x{position:absolute;top:10px;right:12px;width:42px;height:42px;border-radius:50%;font-size:1.5rem;line-height:1;color:var(--tinta);background:rgba(43,36,64,.08)}
+.card .x:hover{background:rgba(43,36,64,.16)}
+.card .kicker{color:#9a6b2f;text-align:center}
+.card h2{font-family:var(--cursiva);font-weight:400;font-size:2.4rem;line-height:1.1;text-align:center;color:#a2455f;margin:4px 0 12px}
+.card .txt{font-size:1.08rem;text-align:center;margin:10px 0}
+.card .small{font-size:.92rem;color:#6a5a70;text-align:center;margin-top:8px}
+.card .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.card textarea{width:100%;min-height:104px;border-radius:16px;border:1.5px solid #d9b96e;background:#fffdf8;padding:12px 14px;font:inherit;color:var(--tinta);resize:vertical;margin-top:12px}
+.card textarea:focus{outline:3px solid rgba(217,138,160,.5);border-color:var(--rosa2)}
+.card .q{font-family:var(--serif);font-size:1.3rem;font-weight:600;text-align:center;color:#6b3550;margin-top:12px}
+.flowerbox{display:grid;place-items:center;margin:2px 0 4px}
+.flower{width:min(220px,60vw);height:auto;overflow:visible}
+.flower .pt{transform-origin:100px 100px;transform-box:view-box;animation:bloom 1.3s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:var(--d,0s)}
+@keyframes bloom{from{transform:scale(0) rotate(-40deg);opacity:0}to{transform:none;opacity:1}}
+.flower .lf{animation:grow .9s .1s both;transform-origin:100px 190px;transform-box:view-box}
+@keyframes grow{from{transform:scale(0)}to{transform:none}}
+.meaning{display:inline-block;margin:6px auto 0;padding:6px 16px;border-radius:99px;background:rgba(217,138,160,.18);color:#8d3a55;font-weight:700;font-size:.95rem}
+.center{text-align:center}
+.vinyl{width:150px;height:150px;margin:6px auto 4px;display:block}
+.vinyl.spin .disc{animation:spin 5s linear infinite;transform-origin:100px 100px;transform-box:view-box}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tracks{list-style:none;margin-top:10px;display:grid;gap:8px}
+.tracks li{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:rgba(217,185,110,.14);border:1px solid rgba(217,185,110,.45)}
+.tracks .num{font-family:var(--cursiva);font-size:1.6rem;color:#b4506d;width:28px;text-align:center}
+.tracks .tt{flex:1;min-width:0;line-height:1.25}
+.tracks .tt b{display:block;font-size:.98rem}
+.tracks .tt span{font-size:.84rem;color:#6a5a70}
+.tracks .tag{font-size:.72rem;background:#f4c6d0;color:#7a2d47;border-radius:99px;padding:1px 8px;margin-left:6px;font-weight:700;white-space:nowrap}
+.pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+.pill{padding:8px 14px;border-radius:99px;border:1.5px solid #d9b96e;background:#fffdf8;color:var(--tinta);font-size:.95rem;transition:all .2s}
+.pill[aria-pressed="true"]{background:linear-gradient(135deg,#f9d6df,#e59ab0);border-color:#d97b97;font-weight:700}
+.lab{font-weight:700;color:#7a3a54;text-align:center;margin-top:14px;font-size:.95rem}
+canvas.prev{display:block;margin:10px auto 0;max-width:100%;max-height:52vh;border-radius:18px;border:2px solid var(--oro);box-shadow:0 12px 30px rgba(0,0,0,.25);background:#ddd}
+.ticket{position:relative;display:flex;margin:8px auto 4px;border-radius:16px;color:#4a2a3a;
+  background:linear-gradient(135deg,#fff6e0,#f6dcc0);border:2px solid var(--oro);box-shadow:0 10px 26px rgba(0,0,0,.2);overflow:hidden}
+.ticket .tm{flex:1;padding:14px 14px 12px 16px;min-width:0}
+.ticket .tm small{letter-spacing:.2em;font-size:.62rem;color:#9a6b2f;font-weight:700}
+.ticket .tm h3{font-family:var(--cursiva);font-weight:400;font-size:1.9rem;line-height:1.1;color:#a2455f}
+.ticket .tm p{font-size:.86rem;line-height:1.35}
+.ticket .ts{width:70px;border-left:2px dashed #b88b3d;display:grid;place-items:center;padding:6px;text-align:center;font-size:.62rem;letter-spacing:.1em;color:#9a6b2f;font-weight:700}
+.ticket .ts b{display:block;font-family:var(--serif);font-size:1.15rem;color:#a2455f;writing-mode:vertical-rl;transform:rotate(180deg)}
+.ticket::before,.ticket::after{content:"";position:absolute;right:59px;width:16px;height:16px;border-radius:50%;background:#f8e9dc;border:2px solid var(--oro)}
+.ticket::before{top:-9px}.ticket::after{bottom:-9px}
+.opt{display:block;margin:6px auto 0;padding:10px 14px;border-radius:14px;background:rgba(244,198,208,.25);font-size:.95rem;text-align:center}
+.res{margin-top:14px;padding:14px;border-radius:16px;background:rgba(244,198,208,.3);text-align:center;animation:fadeIn .6s both}
+.optbtn{display:block;width:100%;margin-top:10px;padding:13px 16px;border-radius:16px;border:1.5px solid #d9b96e;background:#fffdf8;font-size:1.05rem;text-align:center;transition:all .2s}
+.optbtn:hover{background:#fdecd0;transform:translateY(-1px)}
+.dots{text-align:center;margin-top:10px;color:#9a6b2f;font-size:.9rem}
+
+/* ===== Carta ===== */
+.letterwrap{position:relative;border-radius:18px;overflow:hidden;margin-top:6px}
+.paper{padding:22px 20px;background:
+  repeating-linear-gradient(180deg,transparent 0 31px,rgba(180,140,90,.14) 31px 32px),
+  linear-gradient(180deg,#fffaf0,#f7ead3);border:1px solid #e3c995;border-radius:18px;animation:paperIn 1s 1.9s both}
+@keyframes paperIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.paper p{font-family:var(--serif);font-size:1.22rem;line-height:1.6;color:#4a2f3d;margin-bottom:12px}
+.paper .sig{font-family:var(--cursiva);font-size:2rem;color:#a2455f;margin-top:6px;margin-bottom:0}
+.curtain-drop{position:absolute;inset:0;z-index:3;background:
+  linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.08) 10%,rgba(0,0,0,.3) 20%,rgba(255,255,255,.07) 30%,rgba(0,0,0,.34) 40%,rgba(255,255,255,.08) 50%,rgba(0,0,0,.3) 60%,rgba(255,255,255,.07) 70%,rgba(0,0,0,.34) 80%,rgba(255,255,255,.08) 90%,rgba(0,0,0,.35)),#8c1428;
+  border-bottom:4px solid var(--oro);animation:lift 2s .5s cubic-bezier(.6,.05,.3,1) both}
+@keyframes lift{to{transform:translateY(-104%)}}
+.lbtns{animation:paperIn .8s 2.9s both}
+.toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;z-index:120;max-width:90vw;padding:12px 20px;border-radius:99px;
+  background:rgba(14,20,36,.95);border:1px solid var(--oro);color:var(--crema);font-size:.95rem;text-align:center;pointer-events:none;transition:all .35s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.pre{margin:40px auto;max-width:520px;text-align:center;padding:26px;border-radius:22px;border:1px solid rgba(217,185,110,.5);background:rgba(255,255,255,.06)}
+.pre .big{font-family:var(--cursiva);font-size:2.6rem;color:var(--oro2)}
+noscript{position:relative;z-index:99;display:block;padding:20px;text-align:center}
+
+.act{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;margin:14px 2px 0;padding-bottom:6px;border-bottom:1px solid rgba(217,185,110,.35)}
+.act:first-child{margin-top:0}
+.act span{font-family:var(--cursiva);font-size:1.9rem;color:var(--oro2);line-height:1}
+.act b{font-family:var(--serif);font-style:italic;font-weight:500;font-size:1.15rem;color:var(--rosa)}
+.cell .mes.gold{color:var(--oro2);font-weight:700}
+.mbox,.jar,.map{display:block;margin:6px auto;max-width:100%;height:auto}
+.mbox{width:min(300px,90%)}.jar{width:min(190px,56%)}.map{width:min(330px,100%);border-radius:18px;border:2px solid var(--oro)}
+.petalcard{margin:12px auto 0;padding:16px 18px;border-radius:18px;background:rgba(244,198,208,.35);border:1px solid rgba(217,138,160,.5);text-align:center;font-family:var(--serif);font-style:italic;font-size:1.25rem;line-height:1.35;color:#6b3550;min-height:70px;display:grid;place-items:center}
+.petalcard.pop{animation:pop .5s both}
+.stop{cursor:pointer;outline:none}.stop:hover circle.dot,.stop:focus-visible circle.dot{fill:#f9d6df}
+.flip-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.fc{perspective:700px;height:122px;padding:0}
+.fi{position:relative;display:block;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.fc.on .fi{transform:rotateY(180deg)}
+.ff,.fb{position:absolute;inset:0;display:grid;place-items:center;padding:8px 10px;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;text-align:center}
+.ff{font-family:var(--cursiva);font-size:1.9rem;color:#a2455f;background:linear-gradient(160deg,#fff3f6,#f9d6df);border:1.5px solid #d9b96e}
+.fb{transform:rotateY(180deg);font-size:.88rem;line-height:1.3;color:var(--tinta);background:linear-gradient(160deg,#fff9e8,#f6e3b8);border:1.5px solid #d9b96e}
+.links{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin-top:8px}
+.links a{color:#8d3a55;font-size:.9rem}
+
+.pg{display:none;text-align:center;min-height:310px}
+.pg.on{display:block;animation:fadeIn .45s both}
+.pgtitle{font-family:var(--cursiva);font-size:3rem;line-height:1.05;color:#a2455f;margin-top:4px}
+.pgsub{font-family:var(--serif);font-style:italic;font-size:1.2rem;color:#7a3a54}
+.pgname{font-family:var(--cursiva);font-size:3.6rem;line-height:1.1;color:#a2455f}
+.pgh{font-family:var(--serif);font-weight:600;font-size:1.5rem;color:#6b3550;margin:2px 0 12px}
+.cast,.acts{list-style:none;display:grid;gap:10px;text-align:left}
+.cast li,.acts li{padding:11px 14px;border-radius:14px;background:rgba(217,185,110,.14);border:1px solid rgba(217,185,110,.5);display:grid;gap:2px}
+.cast b,.acts b{color:#a2455f;font-family:var(--serif);font-size:1.15rem}
+.cast span,.acts span{font-size:.92rem;color:#5b4a62}
+.acts em{font-size:.85rem;color:#9a6b2f;font-style:italic}
+.note2{font-family:var(--serif);font-size:1.15rem;line-height:1.55;color:#4a2f3d;text-align:left;padding:14px 16px;border-radius:14px;background:repeating-linear-gradient(180deg,transparent 0 29px,rgba(180,140,90,.14) 29px 30px),#fffaf0;border:1px solid #e3c995}
+.rules{text-align:left;display:grid;gap:10px;padding-left:0;list-style:none;counter-reset:r}
+.rules li{counter-increment:r;padding:11px 14px 11px 46px;border-radius:14px;background:rgba(244,198,208,.25);position:relative}
+.rules li::before{content:counter(r);position:absolute;left:12px;top:50%;transform:translateY(-50%);font-family:var(--cursiva);font-size:1.8rem;color:#a2455f}
+.pnav .btn{white-space:nowrap;padding:8px 14px}
+.pnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:16px}
+.dots i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#e3c995;margin:0 3px;transition:background .3s}
+.dots i.on{background:#c9627f}
+.sigpad{display:block;width:100%;height:auto;border:2px dashed #d9b96e;border-radius:16px;background:#fffdf8;touch-action:none;cursor:crosshair}
+.cell.special{border-color:var(--oro2);background:linear-gradient(160deg,rgba(240,220,160,.38),rgba(217,138,160,.24));box-shadow:0 0 18px rgba(240,220,160,.28),0 8px 22px rgba(0,0,0,.28)}
+.cell.special .n::after{content:" ★";font-family:var(--sans);font-size:.9rem;color:var(--oro2);vertical-align:top}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important}
+  .petal,.swan,.star{display:none}
+}
+</style>
+</head>
+<body>
+<noscript>Para ver este calendario necesitas activar JavaScript 🩰</noscript>
+
+<div id="stage" aria-hidden="true">
+  <div id="stars"></div>
+  <div id="chand"></div>
+  <div id="lake">
+    <div class="ripple" style="bottom:20%;animation-delay:-1s"></div>
+    <div class="ripple" style="bottom:45%;animation-delay:-3s"></div>
+    <div class="ripple" style="bottom:70%;animation-delay:-5s"></div>
+  </div>
+  <div class="swan s1"><svg viewBox="-4 -4 120 84" id="swanA"></svg></div>
+  <div class="swan s2"><svg viewBox="-4 -4 120 84" id="swanB"></svg></div>
+  <div id="petals"></div>
+</div>
+
+<button id="musicBtn" aria-pressed="false" aria-label="Activar música suave" title="Música suave">♪</button>
+
+<section id="welcome" aria-label="Bienvenida">
+  <div class="valance"></div>
+  <div class="panel pl"></div><div class="panel pr"></div>
+  <div class="inner">
+    <div class="wcard">
+      <p class="kicker">Una función en tres actos</p>
+      <h1 class="title">Lago de los cisnes</h1>
+      <p class="sub" id="wSub"></p>
+      <button class="btn" id="openBtn">Abrir telón 🩰</button>
+    </div>
+  </div>
+</section>
+
+<main id="app">
+  <header class="top">
+    <p class="kicker">Calendario de adviento</p>
+    <h1 id="hTitle"></h1>
+    <p class="s">Una sorpresa distinta cada día</p>
+    <div class="progress"><div class="bar"><i id="pbar"></i></div><small id="ptxt"></small></div>
+  </header>
+  <div id="count"></div>
+  <div id="grid"></div>
+  <p class="note" id="note"></p>
+  <footer class="f" id="foot"></footer>
+</main>
+
+<div id="overlay" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="card" id="card"></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   CONFIGURACIÓN — edita solo esta parte
+   ===================================================================== */
+const CONFIG = {
+  nombre: "Ariadna",          // cómo la llamas
+  firma: "Manuel",            // cómo firmas
+  whatsapp: "",               // tu número con código de país, sin + ni espacios. Ej: "51987654321"
+  year: 2026,                 // año del calendario
+  primerDia: 4, ultimoDia: 25,// del 4 al 25 de diciembre
+  // Canción del día 14 (déjala vacía para usar la sugerida)
+  cancionDia14: { titulo: "", artista: "", motivo: "" },
+  // Canciones extra para la playlist del día 10, ej: [{t:"Nombre", a:"Artista"}]
+  playlistExtra: []
+};
+/* ===================================================================== */
+
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const params = new URLSearchParams(location.search);
+const PREVIEW = params.get('preview') === '1';
+const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const TOTAL = CONFIG.ultimoDia - CONFIG.primerDia + 1;
+const KEY = 'adviento-' + CONFIG.nombre.toLowerCase() + '-' + CONFIG.year;
+const yt = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
+
+/* ---------- Almacenamiento seguro ---------- */
+const store = {
+  get(){ try{ return JSON.parse(localStorage.getItem(KEY) || '{}'); }catch(e){ return this._m || {}; } },
+  set(o){ try{ localStorage.setItem(KEY, JSON.stringify(o)); }catch(e){ this._m = o; } }
+};
+const opened = () => store.get().opened || [];
+function markOpened(d){ const s = store.get(); s.opened = Array.from(new Set([...(s.opened||[]), d])); store.set(s); }
+
+/* ---------- Fechas ---------- */
+function today(){
+  const f = params.get('fecha');
+  if (f && /^\d{4}-\d{2}-\d{2}$/.test(f)){ const [y,m,d] = f.split('-').map(Number); return {y,m,d,sim:true}; }
+  const n = new Date(); return {y:n.getFullYear(), m:n.getMonth()+1, d:n.getDate(), sim:false};
+}
+const num = (y,m,d) => y*10000 + m*100 + d;
+function isUnlocked(day){
+  if (PREVIEW) return true;
+  const t = today();
+  return num(t.y,t.m,t.d) >= num(CONFIG.year, 12, day);
+}
+const unlockedCount = () => { let c = 0; for (let d=CONFIG.primerDia; d<=CONFIG.ultimoDia; d++) if (isUnlocked(d)) c++; return c; };
+
+/* ---------- Utilidades ---------- */
+let toastT;
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove('show'), 3200); }
+async function copyText(txt){
+  try{ await navigator.clipboard.writeText(txt); return true; }catch(e){}
+  try{ const ta = document.createElement('textarea'); ta.value = txt; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); return ok; }catch(e){ return false; }
+}
+async function enviar(texto){
+  const num = String(CONFIG.whatsapp||'').replace(/\D/g,'');
+  if (num){ window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(texto), '_blank', 'noopener'); return; }
+  const ok = await copyText(texto);
+  toast(ok ? 'Copiado 💌 Pégalo en nuestro chat cuando quieras' : 'No pude copiarlo, pero puedes escribírmelo cuando quieras');
+}
+function download(canvas, name){
+  canvas.toBlob(b => {
+    if (!b){ toast('No se pudo generar la imagen'); return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+  }, 'image/png');
+}
+function rng(seed){ let s = seed % 2147483647; if (s <= 0) s += 2147483646; return () => (s = s * 16807 % 2147483647) / 2147483647; }
+async function loadFonts(){ try{ await Promise.all([document.fonts.load('80px "Great Vibes"'), document.fonts.load('italic 40px "Cormorant Garamond"'), document.fonts.load('700 30px "Lato"')]); }catch(e){} }
+
+/* ---------- Cisne (SVG y Canvas comparten trazos) ---------- */
+const SW = {
+  body:"M14 56 C30 74 80 76 102 50 C92 52 86 46 80 44 C66 40 36 44 14 56 Z",
+  wing:"M44 58 C56 46 76 48 90 54",
+  neck:"M24 54 C8 44 12 24 26 20 C32 18 36 12 30 8",
+  beak:"M26 7 L15 10 L26 11 Z"
+};
+const swanSVG = (c='#fbf7ef') =>
+  `<path d="${SW.body}" fill="${c}"/><path d="${SW.wing}" fill="none" stroke="#cbd8e8" stroke-width="2.6" stroke-linecap="round"/>
+   <path d="${SW.neck}" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round"/><circle cx="30" cy="8" r="5.5" fill="${c}"/>
+   <path d="${SW.beak}" fill="#e9a35c"/><circle cx="29" cy="7" r="1" fill="#2a2a3a"/>`;
+
+/* ---------- Lámpara de araña ---------- */
+function chandelierSVG(){
+  let s = `<svg class="chandelier" viewBox="0 0 320 210" aria-hidden="true"><defs><radialGradient id="fg"><stop offset="0" stop-color="#fff6c8"/><stop offset=".5" stop-color="#ffd777"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs>`;
+  s += `<line x1="160" y1="0" x2="160" y2="46" stroke="#d9b96e" stroke-width="2.4"/><circle cx="160" cy="54" r="9" fill="#d9b96e"/><circle cx="160" cy="54" r="4" fill="#f0dca0"/>`;
+  [{y:72,w:62,n:3},{y:102,w:105,n:5},{y:134,w:142,n:7}].forEach((t,ti)=>{
+    const x0 = 160 - t.w, x1 = 160 + t.w, y0 = t.y + 14, yc = t.y + 40;
+    s += `<path d="M${x0} ${y0} Q160 ${yc} ${x1} ${y0}" fill="none" stroke="#d9b96e" stroke-width="2.4" stroke-linecap="round"/>`;
+    s += `<path d="M160 60 L${x0+8} ${y0+2}" stroke="rgba(217,185,110,.5)" stroke-width="1"/><path d="M160 60 L${x1-8} ${y0+2}" stroke="rgba(217,185,110,.5)" stroke-width="1"/>`;
+    for (let i=0;i<t.n;i++){
+      const u = t.n===1 ? .5 : i/(t.n-1);
+      const x = (1-u)*(1-u)*x0 + 2*(1-u)*u*160 + u*u*x1;
+      const y = (1-u)*(1-u)*y0 + 2*(1-u)*u*yc + u*u*y0;
+      s += `<rect x="${(x-1.8).toFixed(1)}" y="${(y-13).toFixed(1)}" width="3.6" height="12" rx="1" fill="#fbf3e6"/>`;
+      s += `<ellipse class="flame" style="animation-delay:${((i*.37+ti*.5)%2.4).toFixed(2)}s" cx="${x.toFixed(1)}" cy="${(y-19).toFixed(1)}" rx="5" ry="8" fill="url(#fg)"/>`;
+      s += `<path d="M${x.toFixed(1)} ${(y+2).toFixed(1)} l-2.8 6 2.8 7 2.8 -7z" fill="rgba(200,225,255,.75)"/>`;
+    }
+  });
+  return s + `</svg>`;
+}
+
+/* ---------- Flores ilustradas (SVG animado) ---------- */
+function roseSVG(c1, c2){
+  let s = `<svg class="flower" viewBox="0 0 200 200" aria-hidden="true">`;
+  s += `<path class="lf" d="M100 200 C100 170 98 150 100 128" stroke="#6f9a7a" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+  s += `<ellipse class="lf" cx="70" cy="168" rx="30" ry="10" transform="rotate(-28 70 168)" fill="#79a584"/><ellipse class="lf" cx="132" cy="160" rx="30" ry="10" transform="rotate(28 132 160)" fill="#6f9a7a"/>`;
+  [{n:8,r:42,rx:30,ry:22,f:c1,d:0},{n:6,r:26,rx:24,ry:17,f:c2,d:.35},{n:5,r:13,rx:16,ry:12,f:c1,d:.6}].forEach((L,li)=>{
+    for (let i=0;i<L.n;i++){
+      const a = i*360/L.n + li*17;
+      s += `<g transform="rotate(${a} 100 100)"><g class="pt" style="--d:${(L.d + i*.07).toFixed(2)}s"><ellipse cx="100" cy="${100-L.r}" rx="${L.rx}" ry="${L.ry}" fill="${L.f}" stroke="rgba(120,40,70,.18)" stroke-width="1.2"/></g></g>`;
+    }
+  });
+  return s + `<g class="pt" style="--d:.9s"><circle cx="100" cy="100" r="7" fill="#c9627f"/><circle cx="100" cy="100" r="3.2" fill="#a2455f"/></g></svg>`;
+}
+function hydrangeaSVG(){
+  const cols = ['#a9c7e8','#8fb0e0','#b9b3e8','#c9a9e0','#e7b6d6','#9bd0e6'];
+  let s = `<svg class="flower" viewBox="0 0 200 200" aria-hidden="true">`;
+  s += `<path class="lf" d="M100 200 C100 176 100 160 100 150" stroke="#6f9a7a" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+  s += `<ellipse class="lf" cx="68" cy="172" rx="34" ry="12" transform="rotate(-24 68 172)" fill="#79a584"/><ellipse class="lf" cx="134" cy="170" rx="34" ry="12" transform="rotate(24 134 170)" fill="#6f9a7a"/>`;
+  const r = rng(77), N = 46;
+  for (let i=0;i<N;i++){
+    const rad = 70*Math.sqrt((i+.5)/N), ang = i*2.39996;
+    const cx = 100 + rad*Math.cos(ang), cy = 88 + rad*Math.sin(ang)*.92;
+    const col = cols[Math.floor(r()*cols.length)];
+    s += `<g class="pt" style="--d:${(i*.028).toFixed(2)}s">`;
+    for (let k=0;k<4;k++){ const a = k*Math.PI/2 + .4; s += `<circle cx="${(cx+Math.cos(a)*5.4).toFixed(1)}" cy="${(cy+Math.sin(a)*5.4).toFixed(1)}" r="5.2" fill="${col}" stroke="rgba(70,70,140,.18)" stroke-width=".8"/>`; }
+    s += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="1.8" fill="#fff6d8"/></g>`;
+  }
+  return s + `</svg>`;
+}
+function tulipSVG(){
+  let s = `<svg class="flower" viewBox="0 0 200 200" aria-hidden="true">`;
+  s += `<path class="lf" d="M100 200 C100 170 100 140 100 116" stroke="#6f9a7a" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+  s += `<path class="lf" d="M100 196 C70 190 56 160 60 130 C84 146 98 170 100 196Z" fill="#79a584"/><path class="lf" d="M100 196 C132 190 146 162 142 134 C118 150 102 172 100 196Z" fill="#6f9a7a"/>`;
+  s += `<g class="pt" style="--d:0s"><path d="M100 36 C84 52 78 84 100 118 C122 84 116 52 100 36Z" fill="#f4b5c6"/></g>`;
+  s += `<g class="pt" style="--d:.25s"><path d="M66 56 C56 86 68 112 100 120 C94 92 84 70 66 56Z" fill="#ee94ad"/></g>`;
+  s += `<g class="pt" style="--d:.45s"><path d="M134 56 C144 86 132 112 100 120 C106 92 116 70 134 56Z" fill="#e8809d"/></g>`;
+  return s + `</svg>`;
+}
+const curtainSVG = () => `<svg viewBox="0 0 200 120" width="190" style="display:block;margin:6px auto 0" aria-hidden="true">
+  <rect x="0" y="0" width="200" height="14" rx="3" fill="#6d0f1f"/><rect x="0" y="12" width="200" height="3" fill="#d9b96e"/>
+  <path d="M0 14 L82 14 C70 50 60 84 34 120 L0 120Z" fill="#8c1428"/><path d="M200 14 L118 14 C130 50 140 84 166 120 L200 120Z" fill="#8c1428"/>
+  <path d="M20 14 C22 50 16 84 12 120 M44 14 C46 50 40 84 28 120 M66 14 C66 50 56 84 42 120" stroke="rgba(0,0,0,.25)" fill="none"/>
+  <path d="M180 14 C178 50 184 84 188 120 M156 14 C154 50 160 84 172 120 M134 14 C134 50 144 84 158 120" stroke="rgba(0,0,0,.25)" fill="none"/>
+  <rect x="82" y="14" width="36" height="106" fill="#1a2748"/><text x="100" y="72" text-anchor="middle" font-size="22">✨</text></svg>`;
+
+/* ---------- Contenido de los 22 días ---------- */
+const D14 = CONFIG.cancionDia14.titulo
+  ? CONFIG.cancionDia14
+  : { titulo:"Liebesträume n.º 3", artista:"Franz Liszt", motivo:"Una pieza romántica y tranquila que me pareció perfecta para ti." };
+
+const DAYS = {
+  4:  {tipo:'mensaje', titulo:'Se abre el telón', texto:`Durante 22 días habrá una sorpresa distinta para ti, y muchas son regalos. No hay prisa ni obligación: ábrelas cuando quieras, a tu ritmo.`, firma:true},
+  5:  {tipo:'programa', titulo:'El programa de tu función', estrella:true},
+  6:  {tipo:'ramo', titulo:'Tu ramo virtual'},
+  7:  {tipo:'cancion', titulo:'Para empezar la función', pieza:'Vals de las flores', autor:'P. I. Tchaikovsky', busqueda:'Waltz of the Flowers Tchaikovsky Nutcracker', texto:`Una de las piezas más bonitas del ballet clásico. Ponle play y cierra los ojos un momento.`},
+  8:  {tipo:'caja', titulo:'Una caja de música'},
+  9:  {tipo:'frasco', titulo:'El frasco de pétalos'},
+  10: {tipo:'playlist', titulo:'Tu playlist'},
+  11: {tipo:'mapa', titulo:'Dos ciudades, un camino'},
+  12: {tipo:'pregunta', titulo:'Tu pieza favorita', texto:`Quiero aprender de tu mundo.`, pregunta:'¿Cuál es tu ballet o pieza favorita y por qué?'},
+  13: {tipo:'flor', flor:'hortensia', titulo:'Hortensias', significado:'Gratitud', texto:`Gracias por las conversaciones de estas semanas.`},
+  14: {tipo:'cancion', titulo:'Una canción elegida', pieza:D14.titulo, autor:D14.artista, busqueda:(D14.titulo+' '+D14.artista).trim(), texto:D14.motivo || 'Esta la elegí pensando en ti.', respuesta:true},
+  15: {tipo:'fondo', titulo:'Un pedacito de lago'},
+  16: {tipo:'marca', titulo:'Un marcapáginas'},
+  17: {tipo:'dicc', titulo:'Mini diccionario de ballet'},
+  18: {tipo:'diploma', titulo:'Un diploma para ti'},
+  19: {tipo:'juego', titulo:'¿Cisne blanco o cisne negro?'},
+  20: {tipo:'entrada', titulo:'Una entrada para ti'},
+  21: {tipo:'funcion', titulo:'Una función a distancia'},
+  22: {tipo:'cancion', titulo:'Para una noche tranquila', pieza:'Clair de Lune', autor:'Claude Debussy', busqueda:'Clair de Lune Debussy piano', texto:`Una de esas melodías que hacen que todo vaya más despacio.`},
+  23: {tipo:'mensaje', titulo:'Lo que más he disfrutado', texto:`Conocerte poco a poco, sin apuro. Cada conversación contigo ha sido una buena parte de mis días.`},
+  24: {tipo:'mensaje', titulo:'La víspera', texto:`Mañana se levanta el telón de la última casilla.`, deco:'cortina'},
+  25: {tipo:'carta', titulo:'La última función'}
+};
+const ACTS = [[4,11,'Acto I','El telón se abre'],[12,18,'Acto II','Entre ensayos'],[19,25,'Acto III','La gran función']];
+const ICON = {mensaje:'✉️', flor:'🌹', cancion:'🎵', dato:'🩰', pregunta:'✍️', juego:'🎭', carta:'💌',
+  programa:'📜', ramo:'💐', caja:'🎶', frasco:'🌸', playlist:'🎧', mapa:'🗺️', fondo:'🖼️', marca:'🔖', dicc:'📖', diploma:'🏅', entrada:'🎟️', funcion:'🎬'};
+const GIFTS = ['programa','ramo','caja','frasco','playlist','mapa','fondo','marca','dicc','diploma','entrada','funcion'];
+const isGift = t => GIFTS.includes(t);
+
+/* ---------- Música ambiental (generada, sin archivos) ---------- */
+const Music = {
+  ctx:null, on:false, timer:null, beat:0,
+  bars:[[45,[60,64,69]],[41,[57,60,65]],[48,[64,67,72]],[43,[62,67,71]]],
+  mel:[76,0,72,74,0,71,72,0,69,71,0,67],
+  f:m => 440*Math.pow(2,(m-69)/12),
+  note(m, vol, dur=1.8){
+    const c = this.ctx, t = c.currentTime;
+    [[1,1],[2,.22],[3,.08]].forEach(([mul,v])=>{
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = 'sine'; o.frequency.value = this.f(m)*mul;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol*v, t+.012); g.gain.exponentialRampToValueAtTime(.0001, t+dur);
+      o.connect(g); g.connect(this.out); o.start(t); o.stop(t+dur+.05);
+    });
+  },
+  tick(){
+    const b = this.beat % 12, bar = this.bars[Math.floor(b/3) % 4], p = b % 3;
+    if (p === 0) this.note(bar[0], .09, 2.4);
+    else this.note(bar[1][p], .05);
+    const m = this.mel[b]; if (m) this.note(m, .06, 1.6);
+    this.beat++;
+  },
+  async toggle(){
+    const btn = $('#musicBtn');
+    if (!this.on){
+      try{
+        if (!this.ctx){ const AC = window.AudioContext || window.webkitAudioContext; this.ctx = new AC(); this.out = this.ctx.createGain(); this.out.gain.value = .9; this.out.connect(this.ctx.destination); }
+        await this.ctx.resume();
+      }catch(e){ toast('Tu navegador no permite audio aquí'); return; }
+      this.on = true; this.tick(); this.timer = setInterval(()=>this.tick(), 470);
+      btn.setAttribute('aria-pressed','true'); btn.setAttribute('aria-label','Silenciar música'); toast('Música suave activada ♪');
+    } else { this.stop(); toast('Música en silencio'); }
+  },
+  stop(){
+    this.on = false; clearInterval(this.timer);
+    if (this.ctx) this.ctx.suspend();
+    const btn = $('#musicBtn'); btn.setAttribute('aria-pressed','false'); btn.setAttribute('aria-label','Activar música suave');
+  }
+};
+document.addEventListener('visibilitychange', () => { if (document.hidden && Music.on) Music.stop(); });
+
+/* ---------- Estado del modal ---------- */
+let lastFocus = null, cleanup = null;
+const overlay = $('#overlay'), card = $('#card');
+function openModal(day){
+  const d = DAYS[day]; lastFocus = document.activeElement;
+  markOpened(day);
+  if (cleanup){ try{ cleanup(); }catch(e){} cleanup = null; }
+  card.innerHTML = `<button class="x" aria-label="Cerrar">×</button><div id="mBody"></div>`;
+  $('.x', card).addEventListener('click', closeModal);
+  VIEW[d.tipo](day, d, $('#mBody'));
+  overlay.classList.add('show'); document.body.classList.add('lock');
+  card.scrollTop = 0; $('.x', card).focus({preventScroll:true});
+  renderGrid();
+}
+function closeModal(){
+  overlay.classList.remove('show'); document.body.classList.remove('lock');
+  if (cleanup){ try{ cleanup(); }catch(e){} cleanup = null; }
+  card.innerHTML = '';
+  if (lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
+}
+overlay.addEventListener('mousedown', e => { if (e.target === overlay) closeModal(); });
+document.addEventListener('keydown', e => {
+  if (!overlay.classList.contains('show')) return;
+  if (e.key === 'Escape') closeModal();
+  if (e.key === 'Tab'){
+    const f = [...card.querySelectorAll('button,a[href],textarea,input,[tabindex]:not([tabindex="-1"])')].filter(x=>!x.disabled && x.offsetParent !== null);
+    if (!f.length) return;
+    const a = f[0], z = f[f.length-1];
+    if (e.shiftKey && document.activeElement === a){ e.preventDefault(); z.focus(); }
+    else if (!e.shiftKey && document.activeElement === z){ e.preventDefault(); a.focus(); }
+  }
+});
+
+const head = (day, d) => `<p class="kicker">${day} de diciembre</p><h2 id="mTitle">${esc(d.titulo)}</h2>`;
+const mensajeQA = (day, d, r) => {
+  r.insertAdjacentHTML('beforeend', `<p class="q">${esc(d.pregunta)}</p><textarea id="ans" aria-label="Tu respuesta" placeholder="Escribe aquí lo que quieras…"></textarea>
+    <div class="row"><button class="btn" id="sendAns">Contármelo 💌</button></div><p class="small">Es opcional: si no te provoca responder, no pasa nada.</p>`);
+  $('#sendAns', r).addEventListener('click', () => {
+    const v = $('#ans', r).value.trim();
+    if (!v){ toast('Escribe algo primero, o responde cuando quieras 🩰'); $('#ans', r).focus(); return; }
+    enviar(`Hola ${CONFIG.firma} 🩰 Mi respuesta al día ${day} (${d.pregunta}): ${v}`);
+  });
+};
+
+/* ---------- Vistas ---------- */
+const VIEW = {
+  mensaje(day, d, r){
+    r.innerHTML = head(day, d) + (d.deco === 'cortina' ? curtainSVG() : '') + `<p class="txt">${d.texto}</p>` + (d.firma ? `<p class="center" style="font-family:var(--cursiva);font-size:2rem;color:#a2455f">— ${esc(CONFIG.firma)}</p>` : '');
+  },
+  flor(day, d, r){
+    const svg = d.flor === 'rosa' ? roseSVG('#f6b9c9', '#e98aa6') : d.flor === 'hortensia' ? hydrangeaSVG() : tulipSVG();
+    r.innerHTML = head(day, d) + `<div class="flowerbox">${svg}</div><p class="center"><span class="meaning">Significa: ${esc(d.significado)}</span></p><p class="txt">${esc(d.texto)}</p>`;
+  },
+  cancion(day, d, r){
+    r.innerHTML = head(day, d) + `
+      <svg class="vinyl" id="vin" viewBox="0 0 200 200" aria-hidden="true"><g class="disc"><circle cx="100" cy="100" r="96" fill="#1a2040"/><circle cx="100" cy="100" r="84" fill="none" stroke="rgba(255,255,255,.1)"/><circle cx="100" cy="100" r="72" fill="none" stroke="rgba(255,255,255,.08)"/><circle cx="100" cy="100" r="58" fill="none" stroke="rgba(255,255,255,.1)"/><circle cx="100" cy="100" r="36" fill="#f4c6d0"/><g transform="translate(70 70) scale(.9)">${swanSVG('#fffaf0')}</g><circle cx="100" cy="100" r="4" fill="#1a2040"/></g></svg>
+      <p class="center" style="font-family:var(--serif);font-size:1.5rem;font-weight:600">${esc(d.pieza)}</p>
+      ${d.autor ? `<p class="small" style="margin-top:0">${esc(d.autor)}</p>` : ''}
+      <p class="txt">${esc(d.texto)}</p>
+      <div class="row"><a class="btn" id="play" target="_blank" rel="noopener" href="${yt(d.busqueda)}">▶ Escuchar en YouTube</a>${d.respuesta ? `<button class="btn ghost" id="mine">Mándame una tuya</button>` : ''}</div>`;
+    $('#play', r).addEventListener('click', () => $('#vin', r).classList.add('spin'));
+    if (d.respuesta) $('#mine', r).addEventListener('click', () => enviar(`Hola ${CONFIG.firma} 🩰 Mi canción para ti es: `));
+  },
+  dato(day, d, r){ r.innerHTML = head(day, d) + `<p class="txt">${d.texto}</p>`; mensajeQA(day, d, r); },
+  pregunta(day, d, r){ r.innerHTML = head(day, d) + `<p class="txt">${esc(d.texto)}</p>`; mensajeQA(day, d, r); },
+
+  /* ---- Regalo 1: playlist ---- */
+  playlist(day, d, r){
+    const base = [
+      ['Vals de las flores','Tchaikovsky · El cascanueces','Waltz of the Flowers Tchaikovsky'],
+      ['Tema del cisne','Tchaikovsky · El lago de los cisnes','Swan Lake Scene Tchaikovsky'],
+      ['El cisne','Saint-Saëns · El carnaval de los animales','The Swan Saint-Saens cello'],
+      ['Clair de Lune','Debussy','Clair de Lune Debussy'],
+      ['Gymnopédie n.º 1','Satie','Gymnopedie No 1 Satie'],
+      ['Arabesque n.º 1','Debussy','Arabesque No 1 Debussy'],
+      ['Meditación de Thaïs','Massenet','Meditation Thais Massenet'],
+      ['Nocturno op. 9 n.º 2','Chopin','Chopin Nocturne Op 9 No 2']
+    ];
+    const extra = (CONFIG.playlistExtra || []).map(x => [x.t, x.a || '', (x.t+' '+(x.a||'')).trim(), true]);
+    const all = base.concat(extra);
+    r.innerHTML = head(day, d) + `<p class="txt">Hice una playlist para ti: música para bailar con la mirada, para estudiar o para una tarde tranquila.</p>
+      <svg class="vinyl" id="vin" viewBox="0 0 200 200" aria-hidden="true"><g class="disc"><circle cx="100" cy="100" r="96" fill="#1a2040"/><circle cx="100" cy="100" r="84" fill="none" stroke="rgba(255,255,255,.1)"/><circle cx="100" cy="100" r="72" fill="none" stroke="rgba(255,255,255,.08)"/><circle cx="100" cy="100" r="58" fill="none" stroke="rgba(255,255,255,.1)"/><circle cx="100" cy="100" r="36" fill="#f4c6d0"/><g transform="translate(70 70) scale(.9)">${swanSVG('#fffaf0')}</g><circle cx="100" cy="100" r="4" fill="#1a2040"/></g></svg>
+      <ol class="tracks">${all.map((t,i)=>`<li><span class="num">${i+1}</span><span class="tt"><b>${esc(t[0])}${t[3] ? '<em class="tag">elegida por ' + esc(CONFIG.firma) + '</em>' : ''}</b><span>${esc(t[1])}</span></span><a class="btn sm" target="_blank" rel="noopener" href="${yt(t[2])}" data-play aria-label="Escuchar ${esc(t[0])}">▶</a></li>`).join('')}</ol>
+      <div class="row"><button class="btn ghost" id="fav">Agregar tu favorita</button></div>`;
+    r.querySelectorAll('[data-play]').forEach(a => a.addEventListener('click', () => $('#vin', r).classList.add('spin')));
+    $('#fav', r).addEventListener('click', () => enviar(`Hola ${CONFIG.firma} 🩰 Mi canción para la playlist es: `));
+  },
+
+  /* ---- Regalo 2: fondo de pantalla ---- */
+  fondo(day, d, r){
+    const st = {fmt:'cel', pal:'amanecer'};
+    r.innerHTML = head(day, d) + `<p class="txt">Un lago, dos cisnes y flores, hechos para tu pantalla. Elige el formato y los colores.</p>
+      <p class="lab">Formato</p><div class="pills" id="pf"><button class="pill" data-v="cel" aria-pressed="true">Celular</button><button class="pill" data-v="pc" aria-pressed="false">Computador</button></div>
+      <p class="lab">Colores</p><div class="pills" id="pp"><button class="pill" data-v="amanecer" aria-pressed="true">Amanecer rosado</button><button class="pill" data-v="noche" aria-pressed="false">Noche azul</button><button class="pill" data-v="crema" aria-pressed="false">Crema y oro</button></div>
+      <canvas class="prev" id="cv" aria-label="Vista previa del fondo de pantalla"></canvas>
+      <div class="row"><button class="btn" id="dl">Descargar ⬇</button></div>`;
+    const cv = $('#cv', r);
+    const paint = async () => { await loadFonts(); const w = st.fmt==='cel' ? 1080 : 1920, h = st.fmt==='cel' ? 2340 : 1080; cv.width = w; cv.height = h; drawWallpaper(cv, w, h, PAL[st.pal], CONFIG.nombre); };
+    const bind = (id, key) => $(id, r).addEventListener('click', e => { const b = e.target.closest('.pill'); if (!b) return; st[key] = b.dataset.v; $(id, r).querySelectorAll('.pill').forEach(x=>x.setAttribute('aria-pressed', x===b)); paint(); });
+    bind('#pf','fmt'); bind('#pp','pal');
+    $('#dl', r).addEventListener('click', async () => { await paint(); download(cv, `fondo-${CONFIG.nombre.toLowerCase()}-${st.fmt}-${st.pal}.png`); toast('Descargando tu fondo 🩰'); });
+    paint();
+  },
+
+  /* ---- Juego ---- */
+  juego(day, d, r){
+    const Q = [
+      ['¿Cisne blanco o cisne negro?',[['Cisne blanco','b'],['Cisne negro','n']]],
+      ['¿Escenario o ensayo?',[['Escenario','e'],['Ensayo','s']]],
+      ['¿Mar o desierto?',[['Mar','m'],['Desierto','d']]]
+    ];
+    const ans = []; let i = 0;
+    const show = () => {
+      if (i >= Q.length){
+        const A = {b:'Cisne blanco: delicada, serena y luminosa.', n:'Cisne negro: intensa, misteriosa y magnética.'};
+        const B = {e:'Brillas con las luces y la emoción del público.', s:'Encuentras tu magia en el trabajo silencioso de cada ensayo.'};
+        const C = {m:'Tu corazón late al ritmo del mar.', d:'Valoras la calma y los atardeceres del desierto.'};
+        r.innerHTML = head(day, d) + `<div class="res"><p class="q" style="margin-top:0">Tu resultado</p><p class="txt"><b>${A[ans[0]]}</b></p><p class="txt">${B[ans[1]]}</p><p class="txt">${C[ans[2]]}</p><p class="small">Pura diversión, pero creo que algo de verdad hay 🩰</p></div>
+          <div class="row"><button class="btn ghost" id="again">Jugar de nuevo</button><button class="btn" id="tell">Contarle mi resultado</button></div>`;
+        $('#again', r).addEventListener('click', () => { ans.length = 0; i = 0; show(); });
+        $('#tell', r).addEventListener('click', () => enviar(`Hola ${CONFIG.firma} 🩰 Mi resultado del juego del cisne: ${A[ans[0]]} ${B[ans[1]]} ${C[ans[2]]}`));
+        return;
+      }
+      r.innerHTML = head(day, d) + `<p class="dots">Pregunta ${i+1} de ${Q.length}</p><p class="q">${Q[i][0]}</p>` + Q[i][1].map(o=>`<button class="optbtn" data-v="${o[1]}">${o[0]}</button>`).join('');
+      r.querySelectorAll('.optbtn').forEach(b => b.addEventListener('click', () => { ans.push(b.dataset.v); i++; show(); }));
+    };
+    show();
+  },
+
+  /* ---- Regalo 3: entrada de teatro ---- */
+  entrada(day, d, r){
+    const sel = {plan:'', cuando:'', donde:''};
+    const G = {
+      plan:['Función de ballet','Obra de teatro','Café y postre'],
+      cuando:['En enero','En febrero','Cuando se pueda'],
+      donde:['En Arica, de camino entre las dos','En Iquique','En Tacna','Lo decidimos juntos']
+    };
+    const grp = (k, lab) => `<p class="lab">${lab}</p><div class="pills" data-k="${k}">${G[k].map(x=>`<button class="pill" aria-pressed="false">${x}</button>`).join('')}</div>`;
+    r.innerHTML = head(day, d) + `
+      <div class="ticket" aria-label="Entrada de teatro"><div class="tm"><small>TEATRO DE LOS CISNES</small><h3>Una función para dos</h3><p>Para <b>${esc(CONFIG.nombre)}</b> · Admite 1 + 1</p><p>Válida cuando tú quieras, sin fecha límite.</p></div><div class="ts"><b>N.º 0001</b></div></div>
+      <p class="txt">Es una invitación para cuando quieras. Elige cómo te gustaría que fuera:</p>
+      ${grp('plan','El plan')}${grp('cuando','Cuándo')}${grp('donde','Dónde')}
+      <p class="small" id="hint">Elige una opción de cada grupo para canjearla.</p>
+      <div class="row"><button class="btn" id="redeem" disabled>Canjear 🎟️</button><button class="btn ghost" id="later">Guardar para después</button><button class="btn ghost" id="dlt">Descargar entrada</button></div>
+      <p class="small">Sin fecha límite y sin compromiso: solo una invitación para cuando quieras.</p>`;
+    const upd = () => { const ok = sel.plan && sel.cuando && sel.donde; $('#redeem', r).disabled = !ok; $('#hint', r).style.display = ok ? 'none' : ''; };
+    r.querySelectorAll('.pills[data-k]').forEach(g => g.addEventListener('click', e => {
+      const b = e.target.closest('.pill'); if (!b) return;
+      sel[g.dataset.k] = b.textContent; g.querySelectorAll('.pill').forEach(x=>x.setAttribute('aria-pressed', x===b)); upd();
+    }));
+    $('#redeem', r).addEventListener('click', () => enviar(`Hola ${CONFIG.firma} 🩰 Canjeo mi entrada: me gustaría un plan de "${sel.plan}", ${sel.cuando.toLowerCase()}, ${sel.donde.charAt(0).toLowerCase()+sel.donde.slice(1)}.`));
+    $('#later', r).addEventListener('click', () => { toast('Guardada. Sin apuro 🩰'); closeModal(); });
+    $('#dlt', r).addEventListener('click', async () => { await loadFonts(); const c = document.createElement('canvas'); drawTicket(c, sel); download(c, `entrada-${CONFIG.nombre.toLowerCase()}.png`); toast('Descargando tu entrada 🎟️'); });
+    upd();
+  },
+
+  /* ---- Regalo especial: programa de la función (con autógrafo) ---- */
+  programa(day, d, r){
+    const n = esc(CONFIG.nombre), f = esc(CONFIG.firma);
+    const P = [
+      `<p class="kicker">Programa de mano</p>
+       <svg viewBox="-4 -4 120 84" style="width:130px;display:block;margin:8px auto 0" aria-hidden="true">${swanSVG('#c3d6ee')}</svg>
+       <p class="pgtitle">Lago de los cisnes</p><p class="pgsub">Una función en tres actos</p>
+       <p class="kicker" style="margin-top:18px">Estrella de la función</p><p class="pgname">${n}</p><p class="small">Diciembre de 2026</p>`,
+      `<p class="kicker">Reparto</p><h3 class="pgh">Quiénes participan</h3>
+       <ul class="cast"><li><b>${n}</b><span>La estrella: bailarina, cisne y dueña del escenario</span></li>
+       <li><b>${f}</b><span>El tramoyista: mueve las cuerdas desde Tacna</span></li>
+       <li><b>Los cisnes</b><span>Ellos mismos, claro</span></li>
+       <li><b>Iquique y Tacna</b><span>Los dos escenarios de esta función</span></li></ul>`,
+      `<p class="kicker">Programa</p><h3 class="pgh">Los tres actos</h3>
+       <ul class="acts"><li><b>Acto I · El telón se abre</b><em>4 al 11 de diciembre</em><span>Regalos para empezar, sin pedirte nada.</span></li>
+       <li><b>Acto II · Entre ensayos</b><em>12 al 18 de diciembre</em><span>Más detalles, y un poco de curiosidad por tu mundo.</span></li>
+       <li><b>Acto III · La gran función</b><em>19 al 25 de diciembre</em><span>Juegos, invitaciones y un cierre.</span></li></ul>`,
+      `<p class="kicker">Nota del director</p><h3 class="pgh">Antes de empezar</h3>
+       <p class="note2">Querida ${n}:<br><br>Hice este calendario para que cada uno de estos días tuviera una pequeña sorpresa. No espero nada a cambio: solo quería regalarte algo hecho con tiempo y con cariño.<br><br>Disfrútalo a tu ritmo. Y si algún día te provoca contarme cuál te gustó más, me hará muy feliz.</p><p class="pgname" style="font-size:2.2rem;margin:4px 0 0">${f}</p>`,
+      `<p class="kicker">Reglas de la función</p><h3 class="pgh">Para que sea cómodo</h3>
+       <ol class="rules"><li>Una casilla por día, a tu ritmo.</li><li>Responder es opcional: solo si te provoca.</li><li>Todo regalo es tuyo; no hay nada que devolver.</li><li>Si algo no te gusta, dímelo con confianza.</li></ol>`,
+      `<p class="kicker">Autógrafo</p><h3 class="pgh">Firma, estrella</h3>
+       <p class="small" style="margin:0 0 8px">Firma con el dedo o el mouse. Se imprimirá en tu programa.</p>
+       <canvas class="sigpad" id="sp" width="640" height="240" aria-label="Espacio para firmar"></canvas>
+       <div class="row" style="margin-top:12px"><button class="btn ghost sm" id="sclear">Limpiar</button><button class="btn" id="sdl">Descargar firmado ⬇</button></div>
+       <div class="row" style="margin-top:8px"><button class="btn rose sm" id="sshare">Compartir conmigo 💌</button></div>`
+    ];
+    r.innerHTML = head(day, d) + `<div class="book" id="bk">${P.map(p => `<section class="pg">${p}</section>`).join('')}</div>
+      <div class="pnav"><button class="btn ghost sm" id="prev" aria-label="Página anterior">‹ Atrás</button><span class="dots" id="dots" aria-hidden="true"></span><button class="btn sm" id="next" aria-label="Página siguiente">Siguiente ›</button></div>`;
+    const pgs = [...r.querySelectorAll('.pg')], dots = $('#dots', r);
+    let cur = 0;
+    const show = i => { cur = Math.max(0, Math.min(pgs.length - 1, i)); pgs.forEach((p, k) => p.classList.toggle('on', k === cur)); dots.innerHTML = pgs.map((_, k) => `<i class="${k === cur ? 'on' : ''}"></i>`).join(''); $('#prev', r).disabled = cur === 0; $('#next', r).disabled = cur === pgs.length - 1; };
+    $('#prev', r).addEventListener('click', () => show(cur - 1)); $('#next', r).addEventListener('click', () => show(cur + 1));
+    let tx = null; const bk = $('#bk', r);
+    bk.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive:true});
+    bk.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 60) show(cur + (dx < 0 ? 1 : -1)); }, {passive:true});
+    show(0);
+    /* firma */
+    const sp = $('#sp', r), sx = sp.getContext('2d');
+    sx.lineWidth = 5; sx.lineCap = 'round'; sx.lineJoin = 'round'; sx.strokeStyle = '#4a2a3a';
+    let drawing = false, has = false, last = null, bb = [1e9, 1e9, -1e9, -1e9];
+    const pos = e => { const b = sp.getBoundingClientRect(); return [(e.clientX - b.left) * sp.width / b.width, (e.clientY - b.top) * sp.height / b.height]; };
+    const grow = p => { bb = [Math.min(bb[0], p[0]), Math.min(bb[1], p[1]), Math.max(bb[2], p[0]), Math.max(bb[3], p[1])]; has = true; };
+    sp.addEventListener('pointerdown', e => { e.preventDefault(); drawing = true; last = pos(e); try{ sp.setPointerCapture(e.pointerId); }catch(_){} sx.beginPath(); sx.arc(last[0], last[1], 2.5, 0, Math.PI * 2); sx.fillStyle = '#4a2a3a'; sx.fill(); grow(last); });
+    sp.addEventListener('pointermove', e => { if (!drawing) return; const p = pos(e); sx.beginPath(); sx.moveTo(last[0], last[1]); sx.lineTo(p[0], p[1]); sx.stroke(); grow(p); last = p; });
+    ['pointerup','pointercancel','pointerleave'].forEach(ev => sp.addEventListener(ev, () => { drawing = false; }));
+    const sig = () => { if (!has) return null; const pad = 10, x0 = Math.max(0, bb[0] - pad), y0 = Math.max(0, bb[1] - pad), x1 = Math.min(sp.width, bb[2] + pad), y1 = Math.min(sp.height, bb[3] + pad); const c = document.createElement('canvas'); c.width = Math.max(1, x1 - x0); c.height = Math.max(1, y1 - y0); c.getContext('2d').drawImage(sp, x0, y0, c.width, c.height, 0, 0, c.width, c.height); return c; };
+    $('#sclear', r).addEventListener('click', () => { sx.clearRect(0, 0, sp.width, sp.height); has = false; bb = [1e9, 1e9, -1e9, -1e9]; });
+    const build = async () => { await loadFonts(); const c = document.createElement('canvas'); drawProgram(c, CONFIG.nombre, CONFIG.firma, sig()); return c; };
+    $('#sdl', r).addEventListener('click', async () => { const c = await build(); download(c, `programa-${CONFIG.nombre.toLowerCase()}${has ? '-firmado' : ''}.png`); toast(has ? 'Descargando tu programa firmado 📜' : 'Descargando tu programa (puedes firmarlo antes) 📜'); });
+    $('#sshare', r).addEventListener('click', async () => {
+      const c = await build();
+      c.toBlob(async b => {
+        if (!b) return;
+        const file = new File([b], `programa-${CONFIG.nombre.toLowerCase()}.png`, {type:'image/png'});
+        if (navigator.canShare && navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file], text:`Mi programa firmado 📜🩰`}); return; }catch(e){ if (e && e.name === 'AbortError') return; } }
+        download(c, file.name); toast('Descargado: mándamelo cuando quieras 💌');
+      }, 'image/png');
+    });
+  },
+
+  /* ---- Regalo: ramo virtual ---- */
+  ramo(day, d, r){
+    const st = {estilo:'mixto', col:'rosados'};
+    r.innerHTML = head(day, d) + `<p class="txt">Armé un ramo para ti. Elige el estilo y los colores, y descárgalo para tenerlo siempre.</p>
+      <p class="lab">Estilo</p><div class="pills" id="pe"><button class="pill" data-v="mixto" aria-pressed="true">Rosas y hortensias</button><button class="pill" data-v="tulipanes" aria-pressed="false">Tulipanes</button><button class="pill" data-v="rosas" aria-pressed="false">Solo rosas</button></div>
+      <p class="lab">Colores</p><div class="pills" id="pc"><button class="pill" data-v="rosados" aria-pressed="true">Rosados</button><button class="pill" data-v="blancos" aria-pressed="false">Blancos</button></div>
+      <canvas class="prev" id="cv" aria-label="Vista previa del ramo"></canvas>
+      <div class="row"><button class="btn" id="dl">Descargar ⬇</button></div>`;
+    const cv = $('#cv', r);
+    const paint = async () => { await loadFonts(); drawBouquet(cv, st, CONFIG.nombre, CONFIG.firma); };
+    pillGroup(r, '#pe', st, 'estilo', paint); pillGroup(r, '#pc', st, 'col', paint);
+    $('#dl', r).addEventListener('click', async () => { await paint(); download(cv, `ramo-${CONFIG.nombre.toLowerCase()}.png`); toast('Descargando tu ramo 💐'); });
+    paint();
+  },
+
+  /* ---- Regalo: caja de música ---- */
+  caja(day, d, r){
+    r.innerHTML = head(day, d) + `<p class="txt">Una cajita de música para ti. Dale cuerda y mira cómo gira la bailarina.</p>
+      <svg class="mbox" viewBox="0 0 240 230" role="img" aria-label="Caja de música con una bailarina">
+        <ellipse cx="120" cy="216" rx="98" ry="9" fill="rgba(0,0,0,.12)"/>
+        <rect x="34" y="150" width="172" height="62" rx="10" fill="#f4c6d0" stroke="#d9b96e" stroke-width="3"/>
+        <rect x="34" y="150" width="172" height="14" rx="7" fill="#e59ab0" stroke="#d9b96e" stroke-width="3"/>
+        <path d="M54 188 q8 -10 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0" fill="none" stroke="#d9b96e" stroke-width="2"/>
+        <ellipse cx="120" cy="150" rx="62" ry="10" fill="#cfe0f2" stroke="#d9b96e" stroke-width="2"/>
+        <g transform="translate(120 150)"><g id="dspin">
+          <line x1="-3" y1="0" x2="-3" y2="-18" stroke="#f3d3c4" stroke-width="3" stroke-linecap="round"/><line x1="3" y1="0" x2="3" y2="-18" stroke="#f3d3c4" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="0" cy="-26" rx="26" ry="7" fill="#f9d6df" stroke="#e59ab0" stroke-width="1"/><ellipse cx="0" cy="-30" rx="20" ry="5" fill="#fbe3ea"/>
+          <path d="M-6 -30 C-6 -46 -5 -52 0 -54 C5 -52 6 -46 6 -30Z" fill="#f4b5c6"/>
+          <path d="M-5 -48 C-24 -60 -20 -78 -9 -82" fill="none" stroke="#f3d3c4" stroke-width="3" stroke-linecap="round"/><path d="M5 -48 C24 -60 20 -78 9 -82" fill="none" stroke="#f3d3c4" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="0" cy="-60" r="6.5" fill="#f3d3c4"/><circle cx="0" cy="-68" r="4" fill="#4a3040"/>
+        </g></g>
+        <g id="crank" transform="translate(206 182)"><rect x="-2" y="-22" width="4" height="22" fill="#b88b3d"/><circle r="10" fill="#d9b96e"/><circle cy="-22" r="5" fill="#f0dca0"/></g>
+      </svg>
+      <p class="small" id="bstat">Toca el botón para darle cuerda.</p>
+      <div class="row"><button class="btn" id="bplay">Darle cuerda 🎶</button></div>`;
+    const dsp = $('#dspin', r), crank = $('#crank', r), btn = $('#bplay', r), stat = $('#bstat', r);
+    const MEL = [[76,1],[79,1],[84,1],[83,2],[79,1],[81,1],[79,1],[77,1],[76,3],[74,1],[77,1],[81,1],[79,2],[76,1],[77,1],[76,1],[74,1],[72,3],[79,1],[84,1],[88,1],[86,2],[83,1],[84,1],[83,1],[81,1],[79,3],[77,1],[79,1],[81,1],[79,1],[77,1],[74,1],[72,3]];
+    const BASS = [48,48,41,48,50,43,41,48,48,48,43,48,41,43,48];
+    const BEATS = 45;
+    let playing = false, ctx = null, out = null, raf = 0, angle = 0, startT = 0, endT = 0, last = 0;
+    const f = m => 440 * Math.pow(2, (m - 69) / 12);
+    const note = (m, t, vol, dur) => [[1,1],[2,.2],[3,.07]].forEach(([mul, v]) => {
+      const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = f(m) * mul;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol * v, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+      o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + .05);
+    });
+    const stop = done => {
+      playing = false; cancelAnimationFrame(raf);
+      if (out){ const o = out; try{ o.gain.setTargetAtTime(0, ctx.currentTime, .06); }catch(e){} setTimeout(() => { try{ o.disconnect(); }catch(e){} }, 700); out = null; }
+      btn.textContent = 'Darle cuerda 🎶'; stat.textContent = done ? 'Se le acabó la cuerda 🩰 Puedes dársela de nuevo.' : 'Toca el botón para darle cuerda.';
+    };
+    const frame = () => {
+      if (!playing) return;
+      const now = ctx.currentTime, prog = Math.max(0, Math.min(1, (now - startT) / (endT - startT))), dt = Math.min(.05, now - last); last = now;
+      angle += 4.2 * (1 - prog * .8) * dt;
+      dsp.setAttribute('transform', `scale(${Math.cos(angle).toFixed(3)} 1)`);
+      crank.setAttribute('transform', `translate(206 182) rotate(${(angle * 40) % 360})`);
+      if (now >= endT){ stop(true); return; }
+      raf = requestAnimationFrame(frame);
+    };
+    const play = async () => {
+      if (playing){ stop(false); return; }
+      try{ const AC = window.AudioContext || window.webkitAudioContext; if (!ctx) ctx = new AC(); await ctx.resume(); }catch(e){ toast('Tu navegador no permite audio aquí'); return; }
+      if (Music.on) Music.stop();
+      out = ctx.createGain(); out.gain.value = .9; out.connect(ctx.destination);
+      const bt = [0]; for (let i = 0; i < BEATS; i++) bt.push(bt[i] + .42 + i * .0075);
+      startT = ctx.currentTime + .2; endT = startT + bt[BEATS] + 1.2; last = ctx.currentTime;
+      let pos = 0; MEL.forEach(([m, b]) => { note(m, startT + bt[pos], .12, (bt[pos + b] - bt[pos]) * 1.5 + .6); pos += b; });
+      for (let i = 0; i < BEATS; i++){ const bar = Math.floor(i / 3), t = startT + bt[i]; if (i % 3 === 0) note(BASS[bar], t, .09, 1.6); else note(BASS[bar] + 19, t, .035, .6); }
+      playing = true; btn.textContent = 'Detener ⏹'; stat.textContent = '🎶 Sonando…'; raf = requestAnimationFrame(frame);
+    };
+    btn.addEventListener('click', play);
+    cleanup = () => { if (playing) stop(false); try{ ctx && ctx.close(); }catch(e){} };
+  },
+
+  /* ---- Regalo: frasco de pétalos ---- */
+  frasco(day, d, r){
+    const M = [
+      'Ojalá hoy tengas un día lleno de música.',
+      'Que el mar te traiga calma hoy.',
+      'Gracias por responderme siempre con tan buena onda.',
+      'Los bailarines pasan horas puliendo un solo movimiento. Eso se llama pasión.',
+      'Si hoy fue un día pesado, respira: mañana el telón vuelve a subir.',
+      'Un abrazo virtual desde Tacna 🤍',
+      'Que hoy te rías mucho, de esas risas que duelen la panza.',
+      'Tu próxima presentación va a salir increíble.',
+      'No olvides tomar agua y descansar, bailarina 🩰',
+      'Me gusta lo auténtica que eres.',
+      'Ojalá este calendario te haya sacado al menos una sonrisa.',
+      'Que nunca te falte un escenario, aunque sea el de tu cuarto.'
+    ];
+    const s = store.get(); let used = Array.isArray(s.petalos) ? s.petalos.filter(i => i >= 0 && i < M.length) : [];
+    let pet = ''; const rr = rng(5);
+    for (let i = 0; i < 36; i++){ const x = Math.round(52 + rr()*96), y = Math.round(96 + rr()*126), a = Math.floor(rr()*180), c = ['#f9d6df','#f4b5c6','#e98aa6','#fbe3ea'][Math.floor(rr()*4)]; pet += `<ellipse cx="${x}" cy="${y}" rx="11" ry="6" transform="rotate(${a} ${x} ${y})" fill="${c}"/>`; }
+    r.innerHTML = head(day, d) + `<p class="txt">Cada pétalo guarda un mensaje. Saca uno cuando quieras; hay ${M.length} en total.</p>
+      <svg class="jar" viewBox="0 0 200 250" role="img" aria-label="Frasco de cristal lleno de pétalos">
+        <path d="M62 34 h76 v16 c20 10 30 30 30 58 v100 c0 24 -16 38 -38 38 h-60 c-22 0 -38 -14 -38 -38 v-100 c0 -28 10 -48 30 -58z" fill="rgba(255,255,255,.6)"/>${pet}
+        <path d="M62 34 h76 v16 c20 10 30 30 30 58 v100 c0 24 -16 38 -38 38 h-60 c-22 0 -38 -14 -38 -38 v-100 c0 -28 10 -48 30 -58z" fill="none" stroke="#d9b96e" stroke-width="3"/>
+        <rect x="54" y="16" width="92" height="20" rx="7" fill="#d9b96e"/><path d="M48 70 q-6 40 -2 90" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <div class="petalcard" id="pcard" aria-live="polite">Toca el botón para sacar tu primer pétalo 🌸</div>
+      <p class="small" id="pcnt"></p>
+      <div class="row"><button class="btn rose" id="pdraw">Sacar un pétalo 🌸</button></div>`;
+    const upd = () => { $('#pcnt', r).textContent = used.length >= M.length ? 'Sacaste todos los pétalos 🌷 Si sacas otro, empiezan de nuevo.' : `Pétalos sacados: ${used.length} de ${M.length}`; };
+    $('#pdraw', r).addEventListener('click', () => {
+      let left = M.map((_, i) => i).filter(i => !used.includes(i));
+      if (!left.length){ used = []; left = M.map((_, i) => i); }
+      const i = left[Math.floor(Math.random() * left.length)]; used.push(i);
+      const s2 = store.get(); s2.petalos = used; store.set(s2);
+      const c = $('#pcard', r); c.textContent = M[i]; c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); upd();
+    });
+    upd();
+  },
+
+  /* ---- Regalo: mapa Tacna – Arica – Iquique ---- */
+  mapa(day, d, r){
+    const S = {
+      tacna:['Tacna','Aquí estoy yo, entre desierto, cerros y mucho sol.',224,62,'start',238],
+      arica:['Arica','Una parada en el camino. Un café aquí algún día no sonaría nada mal.',180,150,'start',196],
+      iquique:['Iquique','Aquí estás tú, con el Pacífico al frente y un escenario esperándote.',154,360,'start',170]
+    };
+    const path = 'M224 62 C206 96 190 124 180 150 C168 220 168 290 154 360';
+    r.innerHTML = head(day, d) + `<p class="txt">Unas horas de carretera nos separan, así que hoy el cisne hace el viaje por mí. Toca cada ciudad.</p>
+      <svg class="map" id="mp" viewBox="0 0 300 430" role="img" aria-label="Mapa esquemático con Tacna, Arica e Iquique">
+        <rect width="300" height="430" fill="#dcebf8"/>
+        <path d="M205 0 H300 V430 H135 C150 360 160 300 166 230 C170 170 180 120 196 70 C204 40 208 20 205 0Z" fill="#f6ead2" stroke="#d9b96e" stroke-width="2"/>
+        <text x="60" y="215" fill="#7da0c6" font-size="15" font-style="italic" text-anchor="middle" transform="rotate(-90 60 215)">Océano Pacífico</text>
+        <path d="${path}" fill="none" stroke="#c9627f" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/>
+        ${Object.keys(S).map(k => `<g class="stop" data-k="${k}" tabindex="0" role="button" aria-label="${S[k][0]}"><circle class="dot" cx="${S[k][2]}" cy="${S[k][3]}" r="10" fill="#fff" stroke="#c9627f" stroke-width="3.5"/><text x="${S[k][5]}" y="${S[k][3]+5}" font-size="16" font-weight="700" fill="#7a3a54">${S[k][0]}</text></g>`).join('')}
+        <g><g transform="translate(-24 -19) scale(.44)">${swanSVG()}</g><animateMotion id="mmot" dur="7s" begin="indefinite" fill="freeze" path="${path}"/></g>
+      </svg>
+      <div class="petalcard" id="mnote" aria-live="polite">Toca una ciudad 📍</div>
+      <div class="row"><button class="btn ghost sm" id="mrep">Repetir el viaje del cisne</button></div>`;
+    const go = () => { try{ const m = $('#mmot', r); m.beginElement(); }catch(e){} };
+    r.querySelectorAll('.stop').forEach(g => {
+      const show = () => { const k = S[g.dataset.k]; const c = $('#mnote', r); c.innerHTML = `<span><b style="font-style:normal">${k[0]}</b><br>${k[1]}</span>`; c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); };
+      g.addEventListener('click', show); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); show(); } });
+    });
+    $('#mrep', r).addEventListener('click', go); setTimeout(go, 400);
+  },
+
+  /* ---- Regalo: marcapáginas ---- */
+  marca(day, d, r){
+    const F = ['Cada página es un nuevo acto.','Baila como si el escenario fuera tuyo.','Los cisnes más bellos también practicaron mucho.'];
+    const st = {frase:'0', pal:'rosa'};
+    r.innerHTML = head(day, d) + `<p class="txt">Un marcapáginas para tus libros. Elige la frase y los colores, y descárgalo para imprimirlo o usarlo en tu celular.</p>
+      <p class="lab">Frase</p><div class="pills" id="pf"><button class="pill" data-v="0" aria-pressed="true">Nuevo acto</button><button class="pill" data-v="1" aria-pressed="false">Tu escenario</button><button class="pill" data-v="2" aria-pressed="false">Práctica y belleza</button></div>
+      <p class="lab">Colores</p><div class="pills" id="pp"><button class="pill" data-v="rosa" aria-pressed="true">Rosado</button><button class="pill" data-v="azul" aria-pressed="false">Celeste</button></div>
+      <canvas class="prev" id="cv" aria-label="Vista previa del marcapáginas" style="max-height:46vh"></canvas>
+      <div class="row"><button class="btn" id="dl">Descargar ⬇</button></div>`;
+    const cv = $('#cv', r);
+    const paint = async () => { await loadFonts(); drawBookmark(cv, F[+st.frase], st.pal, CONFIG.nombre); };
+    pillGroup(r, '#pf', st, 'frase', paint); pillGroup(r, '#pp', st, 'pal', paint);
+    $('#dl', r).addEventListener('click', async () => { await paint(); download(cv, `marcapaginas-${CONFIG.nombre.toLowerCase()}.png`); toast('Descargando tu marcapáginas 🔖'); });
+    paint();
+  },
+
+  /* ---- Regalo: mini diccionario de ballet ---- */
+  dicc(day, d, r){
+    const T = [
+      ['Plié','Flexión de rodillas, suave y controlada.'],
+      ['Tendu','Pie estirado que se desliza por el suelo.'],
+      ['Relevé','Elevarse sobre la media punta o sobre la punta.'],
+      ['Arabesque','Pose sobre una pierna con la otra extendida hacia atrás.'],
+      ['Pirouette','Giro completo sobre una sola pierna.'],
+      ['Jeté','Salto que pasa el peso de una pierna a la otra.'],
+      ['Port de bras','El movimiento y las posiciones de los brazos.'],
+      ['Pas de deux','Baile para dos bailarines.']
+    ];
+    r.innerHTML = head(day, d) + `<p class="txt">Aprendí algunas palabras de tu mundo. Toca cada carta para ver qué significa.</p>
+      <div class="flip-grid">${T.map(t => `<button class="fc" aria-pressed="false" aria-label="${esc(t[0])}: toca para ver el significado"><span class="fi"><span class="ff">${esc(t[0])}</span><span class="fb">${esc(t[1])}</span></span></button>`).join('')}</div>
+      <p class="small">Si me equivoqué en alguna, corrígeme: esa es la parte divertida de aprender 🩰</p>`;
+    r.querySelectorAll('.fc').forEach(b => b.addEventListener('click', () => { const on = b.classList.toggle('on'); b.setAttribute('aria-pressed', on); }));
+  },
+
+  /* ---- Regalo: diploma ---- */
+  diploma(day, d, r){
+    r.innerHTML = head(day, d) + `<p class="txt">Un diploma, en broma pero con cariño, por tu elegancia y tu constancia.</p>
+      <canvas class="prev" id="cv" aria-label="Vista previa del diploma"></canvas>
+      <div class="row"><button class="btn" id="dl">Descargar ⬇</button></div>`;
+    const cv = $('#cv', r);
+    const paint = async () => { await loadFonts(); drawDiploma(cv, CONFIG.nombre, CONFIG.firma); };
+    $('#dl', r).addEventListener('click', async () => { await paint(); download(cv, `diploma-${CONFIG.nombre.toLowerCase()}.png`); toast('Descargando tu diploma 🏅'); });
+    paint();
+  },
+
+  /* ---- Regalo: función a distancia ---- */
+  funcion(day, d, r){
+    const sel = {ballet:'', dia:''};
+    const B = [['El lago de los cisnes','Swan Lake full ballet'],['El cascanueces','The Nutcracker full ballet'],['Giselle','Giselle full ballet']];
+    const DI = ['Viernes en la noche','Sábado en la tarde','Domingo en la noche','Cuando tengas tiempo'];
+    const grp = (k, lab, arr) => `<p class="lab">${lab}</p><div class="pills" data-k="${k}">${arr.map(x => `<button class="pill" aria-pressed="false">${esc(x)}</button>`).join('')}</div>`;
+    r.innerHTML = head(day, d) + `<p class="txt">Una función a distancia: tú eliges el ballet y el día, y lo vemos juntos por videollamada, cada uno desde su ciudad.</p>
+      ${grp('ballet','El ballet', B.map(x => x[0]))}${grp('dia','El día', DI)}
+      <p class="small" id="hint">Elige una opción de cada grupo para canjearla.</p>
+      <div class="links">${B.map(x => `<a href="${yt(x[1])}" target="_blank" rel="noopener">Ver adelanto de ${esc(x[0])}</a>`).join('')}</div>
+      <div class="row"><button class="btn" id="redeem" disabled>Canjear 🎬</button><button class="btn ghost" id="later">Guardar para después</button></div>
+      <p class="small">Sin fecha límite y sin compromiso: solo una invitación para cuando quieras.</p>`;
+    const upd = () => { const ok = sel.ballet && sel.dia; $('#redeem', r).disabled = !ok; $('#hint', r).style.display = ok ? 'none' : ''; };
+    r.querySelectorAll('.pills[data-k]').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('.pill'); if (!b) return; sel[g.dataset.k] = b.textContent; g.querySelectorAll('.pill').forEach(x => x.setAttribute('aria-pressed', x === b)); upd(); }));
+    $('#redeem', r).addEventListener('click', () => enviar(`Hola ${CONFIG.firma} 🩰 Canjeo mi función a distancia: me gustaría ver "${sel.ballet}". Me queda bien: ${sel.dia.toLowerCase()}.`));
+    $('#later', r).addEventListener('click', () => { toast('Guardada. Sin apuro 🩰'); closeModal(); });
+    upd();
+  },
+
+  /* ---- Carta final ---- */
+  carta(day, d, r){
+    const n = esc(CONFIG.nombre), f = esc(CONFIG.firma);
+    r.innerHTML = head(day, d) + `<div class="letterwrap"><div class="curtain-drop" aria-hidden="true"></div><div class="paper">
+      <p>Querida ${n}:</p>
+      <p>Hace poco que nos conocemos, pero estas semanas conversando contigo me han gustado mucho. Quise hacerte este pequeño calendario porque me pareces una persona especial: tu forma de bailar, tu sensibilidad y lo bonito que se siente hablar contigo.</p>
+      <p>No quiero apurar nada ni ponerte presión. Solo quiero que sepas que me alegra haberte conocido y que me gustaría seguir conociéndote, con calma y a tu ritmo. Si algún día te provoca, me encantaría invitarte a esa función o a ese café, donde te quede cómodo, incluso en Arica, que nos queda en el camino a las dos.</p>
+      <p>Gracias por haber abierto cada casilla. Pase lo que pase, ya me hiciste pasar unos días muy lindos.</p>
+      <p>Con cariño,</p><p class="sig">${f}</p></div></div>
+      <div class="lbtns" id="lb"><div class="row"><button class="btn rose" id="yes">Me encantaría</button><button class="btn ghost" style="color:var(--tinta);border-color:#d9b96e" id="slow">Prefiero que vayamos con calma</button></div></div>`;
+    const reply = (html, msg, label) => {
+      $('#lb', r).innerHTML = `<div class="res">${html}</div><div class="row"><button class="btn" id="wa">${label}</button></div>`;
+      $('#wa', r).addEventListener('click', () => enviar(msg));
+    };
+    $('#yes', r).addEventListener('click', () => reply(`<p class="txt" style="margin-top:0"><b>¡Qué alegría! 🩰</b></p><p class="txt">Gracias por regalarme esa respuesta. Escríbeme cuando quieras y vamos viendo el plan con calma.</p>`, `Hola ${CONFIG.firma} 🩰 Abrí todo el calendario y me encantaría que nos conozcamos más. Gracias por este detalle tan lindo.`, 'Avisarle por WhatsApp'));
+    $('#slow', r).addEventListener('click', () => reply(`<p class="txt" style="margin-top:0"><b>Está perfecto 🌷</b></p><p class="txt">Así de bonito, con calma y sin apuro. Gracias por haber abierto cada casilla. Seguimos conversando como hasta ahora.</p>`, `Hola ${CONFIG.firma} 🌷 Me encantó el calendario, gracias. Vayamos con calma, que me gusta cómo vamos.`, 'Escribirle un mensaje'));
+  }
+};
+
+/* ---------- Dibujo del fondo de pantalla (canvas) ---------- */
+const PAL = {
+  amanecer:{sky:['#f7d3de','#fbe7d9','#f3dcc9'], lake:['#e7c0cf','#a9c7e8'], ink:'#9a3f5b', glow:'rgba(255,240,200,.85)', spark:'255,255,255', flame:true, swan:'#fffaf2'},
+  noche:{sky:['#0b1020','#1d2a52','#3a4f86'], lake:['#2d4376','#101a38'], ink:'#f0dca0', glow:'rgba(240,220,160,.45)', spark:'255,244,205', flame:true, swan:'#fbf7ef'},
+  crema:{sky:['#fbf3e6','#f4e2c6','#f0d8b4'], lake:['#d6c3a2','#b9cfe0'], ink:'#8a5a2b', glow:'rgba(255,236,190,.8)', spark:'255,255,255', flame:true, swan:'#fffdf6'}
+};
+function drawSwan(ctx, x, y, s, col, flip=1){
+  ctx.save(); ctx.translate(x, y); ctx.scale(s*flip, s);
+  ctx.fillStyle = col; ctx.fill(new Path2D(SW.body));
+  ctx.strokeStyle = 'rgba(190,205,225,.9)'; ctx.lineWidth = 2.6; ctx.lineCap = 'round'; ctx.stroke(new Path2D(SW.wing));
+  ctx.strokeStyle = col; ctx.lineWidth = 7; ctx.stroke(new Path2D(SW.neck));
+  ctx.beginPath(); ctx.arc(30, 8, 5.5, 0, Math.PI*2); ctx.fillStyle = col; ctx.fill();
+  ctx.fillStyle = '#e9a35c'; ctx.fill(new Path2D(SW.beak));
+  ctx.beginPath(); ctx.arc(29, 7, 1, 0, Math.PI*2); ctx.fillStyle = '#2a2a3a'; ctx.fill();
+  ctx.restore();
+}
+function drawHydrangea(ctx, cx, cy, R, rnd, cols, ps){
+  const N = 70;
+  for (let i=0;i<N;i++){
+    const rad = R*Math.sqrt((i+.5)/N), ang = i*2.39996;
+    const x = cx + rad*Math.cos(ang), y = cy + rad*Math.sin(ang)*.9, col = cols[Math.floor(rnd()*cols.length)];
+    for (let k=0;k<4;k++){ const a = k*Math.PI/2 + .4; ctx.beginPath(); ctx.arc(x+Math.cos(a)*ps*1.05, y+Math.sin(a)*ps*1.05, ps, 0, Math.PI*2); ctx.fillStyle = col; ctx.fill(); ctx.strokeStyle = 'rgba(70,70,140,.16)'; ctx.lineWidth = 1; ctx.stroke(); }
+    ctx.beginPath(); ctx.arc(x, y, ps*.34, 0, Math.PI*2); ctx.fillStyle = '#fff6d8'; ctx.fill();
+  }
+}
+function drawRose(ctx, cx, cy, R, c1, c2){
+  [[8,.62,.46,.34,c1,0],[6,.38,.36,.26,c2,17],[5,.2,.24,.18,c1,34]].forEach(L => {
+    for (let i=0;i<L[0];i++){
+      const a = (i*360/L[0] + L[5]) * Math.PI/180;
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(a);
+      ctx.beginPath(); ctx.ellipse(0, -R*L[1], R*L[2], R*L[3], 0, 0, Math.PI*2); ctx.fillStyle = L[4]; ctx.fill(); ctx.strokeStyle = 'rgba(120,40,70,.2)'; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
+    }
+  });
+  ctx.beginPath(); ctx.arc(cx, cy, R*.1, 0, Math.PI*2); ctx.fillStyle = '#c9627f'; ctx.fill();
+}
+function drawWallpaper(cv, w, h, P, name){
+  const ctx = cv.getContext('2d'), rnd = rng(2026), hz = h*(w>h ? .6 : .56), base = Math.min(w, h*.62);
+  const g = ctx.createLinearGradient(0,0,0,hz); g.addColorStop(0,P.sky[0]); g.addColorStop(.6,P.sky[1]); g.addColorStop(1,P.sky[2]);
+  ctx.fillStyle = g; ctx.fillRect(0,0,w,h);
+  const rg = ctx.createRadialGradient(w/2,hz,0,w/2,hz,base*.9); rg.addColorStop(0,P.glow); rg.addColorStop(1,'rgba(255,255,255,0)');
+  ctx.fillStyle = rg; ctx.fillRect(0,0,w,h);
+  for (let i=0;i<90;i++){ const x = rnd()*w, y = rnd()*hz*.9, r = .6 + rnd()*2.2; ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fillStyle = `rgba(${P.spark},${(.25+rnd()*.6).toFixed(2)})`; ctx.fill(); }
+  /* lámpara */
+  const cs = base/520*1.05, cx0 = w/2, top = 0;
+  ctx.save(); ctx.translate(cx0, top); ctx.scale(cs, cs); ctx.translate(-160, 0);
+  ctx.strokeStyle = '#d9b96e'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(160,0); ctx.lineTo(160,46); ctx.stroke();
+  ctx.beginPath(); ctx.arc(160,54,9,0,Math.PI*2); ctx.fillStyle = '#d9b96e'; ctx.fill();
+  [{y:72,w:62,n:3},{y:102,w:105,n:5},{y:134,w:142,n:7}].forEach(t => {
+    const x0 = 160-t.w, x1 = 160+t.w, y0 = t.y+14, yc = t.y+40;
+    ctx.strokeStyle = '#d9b96e'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(x0,y0); ctx.quadraticCurveTo(160,yc,x1,y0); ctx.stroke();
+    for (let i=0;i<t.n;i++){
+      const u = i/(t.n-1), x = (1-u)*(1-u)*x0 + 2*(1-u)*u*160 + u*u*x1, y = (1-u)*(1-u)*y0 + 2*(1-u)*u*yc + u*u*y0;
+      ctx.fillStyle = '#fbf3e6'; ctx.fillRect(x-1.8, y-13, 3.6, 12);
+      const fg = ctx.createRadialGradient(x,y-19,0,x,y-19,13); fg.addColorStop(0,'rgba(255,246,200,1)'); fg.addColorStop(.45,'rgba(255,215,119,.8)'); fg.addColorStop(1,'rgba(255,179,71,0)');
+      ctx.fillStyle = fg; ctx.beginPath(); ctx.ellipse(x,y-19,7,11,0,0,Math.PI*2); ctx.fill();
+    }
+  });
+  ctx.restore();
+  /* lago */
+  const lg = ctx.createLinearGradient(0,hz,0,h); lg.addColorStop(0,P.lake[1]); lg.addColorStop(1,P.lake[0]);
+  ctx.fillStyle = lg; ctx.fillRect(0,hz,w,h-hz);
+  ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.lineWidth = Math.max(1.5, base/500);
+  for (let i=0;i<26;i++){ const y = hz + (h-hz)*Math.pow(rnd(),1.4), x = rnd()*w, l = 60 + rnd()*base*.35; ctx.beginPath(); ctx.moveTo(x-l/2,y); ctx.quadraticCurveTo(x,y+4+rnd()*6,x+l/2,y); ctx.stroke(); }
+  /* cisnes con reflejo */
+  const sc = base*.26/90, sy = hz + (h-hz)*(w>h ? .34 : .22);
+  const sw = [[w*(w>h?.36:.3), sy, sc, 1],[w*(w>h?.64:.66), sy + (h-hz)*.18, sc*.72, -1]];
+  sw.forEach(([x,y,s,f]) => {
+    ctx.save(); ctx.globalAlpha = .2; ctx.translate(0, 2*(y + 74*s) + 6*s); ctx.scale(1,-1); drawSwan(ctx, x - 50*s*f, y, s, P.swan, f); ctx.restore();
+  });
+  sw.forEach(([x,y,s,f]) => drawSwan(ctx, x - 50*s*f, y, s, P.swan, f));
+  /* flores */
+  const hc = ['#a9c7e8','#8fb0e0','#b9b3e8','#c9a9e0','#e7b6d6','#9bd0e6'];
+  const fs = base/1080;
+  drawHydrangea(ctx, w*.08, h*.97, 200*fs*(w>h?1.15:1), rnd, hc, 15*fs);
+  drawHydrangea(ctx, w*.94, h*.99, 210*fs*(w>h?1.15:1), rnd, hc, 15*fs);
+  drawRose(ctx, w*.26, h*.955, 105*fs, '#f6b9c9', '#e98aa6');
+  drawRose(ctx, w*.78, h*.965, 120*fs, '#f6b9c9', '#e98aa6');
+  /* nombre */
+  const ty = w>h ? h*.33 : h*.45;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.shadowColor = 'rgba(0,0,0,.25)'; ctx.shadowBlur = base*.02;
+  ctx.fillStyle = P.ink; ctx.font = `${Math.round(base*.16)}px "Great Vibes", cursive`; ctx.fillText(name, w/2, ty);
+  ctx.shadowBlur = 0; ctx.font = `italic ${Math.round(base*.04)}px "Cormorant Garamond", Georgia, serif`; ctx.fillStyle = P.ink; ctx.globalAlpha = .85;
+  ctx.fillText('Lago de los cisnes', w/2, ty + base*.12); ctx.globalAlpha = 1;
+  const vg = ctx.createRadialGradient(w/2,h/2,base*.5,w/2,h/2,Math.max(w,h)*.75); vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(20,10,30,.22)');
+  ctx.fillStyle = vg; ctx.fillRect(0,0,w,h);
+}
+if (!CanvasRenderingContext2D.prototype.roundRect){ CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h){ this.rect(x, y, w, h); }; }
+function pillGroup(r, sel, st, key, cb){
+  const g = $(sel, r);
+  g.addEventListener('click', e => { const b = e.target.closest('.pill'); if (!b) return; st[key] = b.dataset.v; g.querySelectorAll('.pill').forEach(x => x.setAttribute('aria-pressed', x === b)); cb(); });
+}
+function wrapText(ctx, text, x, y, maxW, lh){
+  const words = text.split(' '); let line = '', yy = y;
+  words.forEach(w => { const t = line ? line + ' ' + w : w; if (ctx.measureText(t).width > maxW && line){ ctx.fillText(line, x, yy); line = w; yy += lh; } else line = t; });
+  ctx.fillText(line, x, yy); return yy;
+}
+function drawTulipC(ctx, x, y, s, col){
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.fillStyle = col[0]; ctx.beginPath(); ctx.moveTo(0,-64); ctx.bezierCurveTo(-16,-48,-22,-16,0,18); ctx.bezierCurveTo(22,-16,16,-48,0,-64); ctx.fill();
+  ctx.fillStyle = col[1]; ctx.beginPath(); ctx.moveTo(-34,-44); ctx.bezierCurveTo(-44,-14,-32,12,0,20); ctx.bezierCurveTo(-6,-8,-16,-30,-34,-44); ctx.fill();
+  ctx.fillStyle = col[2]; ctx.beginPath(); ctx.moveTo(34,-44); ctx.bezierCurveTo(44,-14,32,12,0,20); ctx.bezierCurveTo(6,-8,16,-30,34,-44); ctx.fill();
+  ctx.restore();
+}
+function drawProgram(cv, name, firma, sig){
+  const w = 1000, h = 1500; cv.width = w; cv.height = h; const ctx = cv.getContext('2d'), rnd = rng(77);
+  const g = ctx.createLinearGradient(0,0,w,h); g.addColorStop(0,'#fffaf0'); g.addColorStop(1,'#f6e7cf'); ctx.fillStyle = g; ctx.fillRect(0,0,w,h);
+  ctx.strokeStyle = '#d9b96e'; ctx.lineWidth = 10; ctx.strokeRect(30,30,w-60,h-60); ctx.lineWidth = 2.5; ctx.strokeRect(52,52,w-104,h-104);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = '#9a6b2f'; ctx.font = '700 26px Lato, sans-serif'; if ('letterSpacing' in ctx) ctx.letterSpacing = '8px'; ctx.fillText('PROGRAMA DE MANO', w/2, 140); if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+  ctx.fillStyle = '#a2455f'; ctx.font = '104px "Great Vibes", cursive'; ctx.fillText('Lago de los cisnes', w/2, 270);
+  drawSwan(ctx, w/2 - 58 * 1.5, 300, 1.5, '#fffaf2', 1);
+  ctx.strokeStyle = 'rgba(120,150,190,.5)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(380,430); ctx.quadraticCurveTo(500,444,620,430); ctx.stroke();
+  ctx.fillStyle = '#7a3a54'; ctx.font = 'italic 600 38px "Cormorant Garamond", Georgia, serif'; ctx.fillText('Una función en tres actos', w/2, 500);
+  ctx.fillStyle = '#9a6b2f'; ctx.font = '700 22px Lato, sans-serif'; if ('letterSpacing' in ctx) ctx.letterSpacing = '6px'; ctx.fillText('ESTRELLA DE LA FUNCIÓN', w/2, 580); if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+  ctx.fillStyle = '#a2455f'; ctx.font = '150px "Great Vibes", cursive'; ctx.fillText(name, w/2, 710);
+  [['Acto I','El telón se abre','4 al 11 de diciembre'],['Acto II','Entre ensayos','12 al 18 de diciembre'],['Acto III','La gran función','19 al 25 de diciembre']].forEach((a, i) => {
+    const y = 820 + i * 112;
+    ctx.fillStyle = '#a2455f'; ctx.font = '58px "Great Vibes", cursive'; ctx.fillText(a[0] + ' · ' + a[1], w/2, y);
+    ctx.fillStyle = '#4a2a3a'; ctx.font = 'italic 500 30px "Cormorant Garamond", Georgia, serif'; ctx.fillText(a[2], w/2, y + 38);
+  });
+  let y1 = 1265, y2 = 1310;
+  if (sig && sig.width){
+    const bw = 460, bh = 96, sc = Math.min(bw / sig.width, bh / sig.height, 1.4), sw = sig.width * sc, sh = sig.height * sc;
+    ctx.drawImage(sig, w/2 - sw/2, 1196 - sh, sw, sh);
+    ctx.fillStyle = '#9a6b2f'; ctx.font = '700 20px Lato, sans-serif'; if ('letterSpacing' in ctx) ctx.letterSpacing = '5px'; ctx.fillText('AUTÓGRAFO DE LA ESTRELLA', w/2, 1252); if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+    y1 = 1305; y2 = 1348;
+  }
+  ctx.strokeStyle = '#d9b96e'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(300,1212); ctx.lineTo(700,1212); ctx.stroke();
+  ctx.fillStyle = '#6a5a70'; ctx.font = 'italic 500 32px "Cormorant Garamond", Georgia, serif'; ctx.fillText('Dirección y detalles: ' + firma, w/2, y1);
+  ctx.fillText('Función especial · Diciembre de 2026', w/2, y2);
+  const hc = ['#a9c7e8','#8fb0e0','#b9b3e8','#c9a9e0','#e7b6d6','#9bd0e6'];
+  drawHydrangea(ctx, 150, 1425, 78, rnd, hc, 7); drawHydrangea(ctx, 850, 1425, 78, rnd, hc, 7); drawRose(ctx, 500, 1430, 50, '#f6b9c9', '#e98aa6');
+}
+function drawBouquet(cv, st, name, firma){
+  const w = 1000, h = 1200; cv.width = w; cv.height = h; const ctx = cv.getContext('2d'), rnd = rng(9);
+  const g = ctx.createLinearGradient(0,0,0,h); g.addColorStop(0,'#fdeef2'); g.addColorStop(1,'#f3dfe8'); ctx.fillStyle = g; ctx.fillRect(0,0,w,h);
+  const rg = ctx.createRadialGradient(500,480,40,500,480,520); rg.addColorStop(0,'rgba(255,255,255,.9)'); rg.addColorStop(1,'rgba(255,255,255,0)'); ctx.fillStyle = rg; ctx.fillRect(0,0,w,h);
+  const rc = st.col === 'blancos' ? ['#fffaf2','#f1e2d4'] : ['#f6b9c9','#e98aa6'];
+  const tc = st.col === 'blancos' ? ['#fffaf2','#f1e6da','#ebdccd'] : ['#f4b5c6','#ee94ad','#e8809d'];
+  const hc = ['#a9c7e8','#8fb0e0','#b9b3e8','#c9a9e0','#e7b6d6','#9bd0e6'];
+  const L = {
+    mixto: [['h',500,350,185],['r',310,540,92],['r',690,540,92],['r',420,625,84],['r',580,625,84]],
+    tulipanes: [['t',500,340,2.0],['t',380,430,1.8],['t',620,430,1.8],['t',290,550,1.6],['t',710,550,1.6],['t',450,530,1.7],['t',560,530,1.7]],
+    rosas: [['r',500,340,120],['r',350,450,100],['r',650,450,100],['r',270,600,82],['r',730,600,82],['r',450,580,92],['r',560,590,88]]
+  }[st.estilo];
+  ctx.strokeStyle = '#6f9a7a'; ctx.lineWidth = 10; ctx.lineCap = 'round';
+  L.forEach(([k,x,y]) => { ctx.beginPath(); ctx.moveTo(x, y + 30); ctx.quadraticCurveTo((x + 500) / 2, (y + 900) / 2, 500, 930); ctx.stroke(); });
+  ctx.fillStyle = '#79a584'; [[-1,690],[1,720]].forEach(([s,yy]) => { ctx.beginPath(); ctx.ellipse(500 + s * 150, yy - 60, 90, 26, s * -.5, 0, Math.PI * 2); ctx.fill(); });
+  ctx.beginPath(); ctx.moveTo(250,760); ctx.lineTo(750,760); ctx.lineTo(580,1130); ctx.lineTo(420,1130); ctx.closePath();
+  const wg = ctx.createLinearGradient(250,760,750,1130); wg.addColorStop(0,'#fff6e8'); wg.addColorStop(1,'#f2dcc4'); ctx.fillStyle = wg; ctx.fill(); ctx.strokeStyle = '#d9b96e'; ctx.lineWidth = 5; ctx.stroke();
+  ctx.strokeStyle = 'rgba(180,140,90,.35)'; ctx.lineWidth = 3; [[330,760,470,1130],[500,760,500,1130],[670,760,530,1130]].forEach(([a,b,c,d]) => { ctx.beginPath(); ctx.moveTo(a,b); ctx.lineTo(c,d); ctx.stroke(); });
+  ctx.fillStyle = '#e59ab0'; ctx.fillRect(420,885,160,34);
+  [-1,1].forEach(s => { ctx.beginPath(); ctx.moveTo(500,902); ctx.quadraticCurveTo(500 + s * 90, 820, 500 + s * 110, 890); ctx.quadraticCurveTo(500 + s * 90, 960, 500, 902); ctx.fill(); });
+  ctx.beginPath(); ctx.arc(500,902,22,0,Math.PI * 2); ctx.fillStyle = '#d97b97'; ctx.fill();
+  L.forEach(([k,x,y,s]) => { if (k === 'h') drawHydrangea(ctx, x, y, s, rnd, hc, s * .09); else if (k === 'r') drawRose(ctx, x, y, s, rc[0], rc[1]); else drawTulipC(ctx, x, y, s, tc); });
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#a2455f'; ctx.font = '110px "Great Vibes", cursive'; ctx.fillText('Para ' + name, 500, 110);
+  ctx.font = 'italic 40px "Cormorant Garamond", Georgia, serif'; ctx.fillStyle = '#8d3a55'; ctx.fillText('— ' + firma, 500, 1170);
+}
+function drawBookmark(cv, frase, pal, name){
+  const w = 600, h = 1800; cv.width = w; cv.height = h; const ctx = cv.getContext('2d'), rnd = rng(31);
+  const P = pal === 'azul' ? ['#dcebf8','#e9e4f5','#4b5f8f'] : ['#f9dfe6','#f6ead9','#9a3f5b'];
+  const g = ctx.createLinearGradient(0,0,0,h); g.addColorStop(0,P[0]); g.addColorStop(1,P[1]); ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(0,0,w,h,36); ctx.fill();
+  ctx.strokeStyle = '#d9b96e'; ctx.lineWidth = 8; ctx.beginPath(); ctx.roundRect(26,26,w-52,h-52,26); ctx.stroke();
+  ctx.lineWidth = 2.5; ctx.beginPath(); ctx.roundRect(44,44,w-88,h-88,18); ctx.stroke();
+  ctx.beginPath(); ctx.arc(300,110,22,0,Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill(); ctx.stroke();
+  const rg = ctx.createRadialGradient(300,650,20,300,650,300); rg.addColorStop(0,'rgba(255,255,255,.9)'); rg.addColorStop(1,'rgba(255,255,255,0)'); ctx.fillStyle = rg; ctx.fillRect(0,300,w,700);
+  drawSwan(ctx, 300 - 58 * 5.2, 470, 5.2, '#fffaf2', 1);
+  ctx.strokeStyle = 'rgba(120,150,190,.45)'; ctx.lineWidth = 4; for (let i = 0; i < 4; i++){ ctx.beginPath(); ctx.moveTo(110 + i * 20, 890 + i * 26); ctx.quadraticCurveTo(300, 910 + i * 26, 490 - i * 20, 890 + i * 26); ctx.stroke(); }
+  ctx.fillStyle = P[2]; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.font = 'italic 600 52px "Cormorant Garamond", Georgia, serif'; wrapText(ctx, frase, 300, 1060, 440, 66);
+  ctx.font = '120px "Great Vibes", cursive'; ctx.fillText(name, 300, 1370);
+  drawHydrangea(ctx, 160, 1670, 100, rnd, ['#a9c7e8','#8fb0e0','#b9b3e8','#c9a9e0','#e7b6d6','#9bd0e6'], 9);
+  drawHydrangea(ctx, 450, 1680, 100, rnd, ['#a9c7e8','#8fb0e0','#b9b3e8','#c9a9e0','#e7b6d6','#9bd0e6'], 9);
+  drawRose(ctx, 300, 1660, 64, '#f6b9c9', '#e98aa6');
+}
+function drawDiploma(cv, name, firma){
+  const w = 1600, h = 1130; cv.width = w; cv.height = h; const ctx = cv.getContext('2d');
+  const g = ctx.createLinearGradient(0,0,w,h); g.addColorStop(0,'#fffaf0'); g.addColorStop(1,'#f6e7cf'); ctx.fillStyle = g; ctx.fillRect(0,0,w,h);
+  ctx.strokeStyle = '#d9b96e'; ctx.lineWidth = 14; ctx.strokeRect(40,40,w-80,h-80); ctx.lineWidth = 3; ctx.strokeRect(70,70,w-140,h-140);
+  [[70,70],[w-70,70],[70,h-70],[w-70,h-70]].forEach(([x,y]) => { ctx.beginPath(); ctx.arc(x,y,16,0,Math.PI * 2); ctx.fillStyle = '#d9b96e'; ctx.fill(); });
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#9a6b2f'; ctx.font = '700 34px Lato, sans-serif';
+  if ('letterSpacing' in ctx) ctx.letterSpacing = '10px'; ctx.fillText('DIPLOMA DE HONOR', w/2, 210); if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+  ctx.fillStyle = '#7a3a54'; ctx.font = 'italic 600 44px "Cormorant Garamond", Georgia, serif'; ctx.fillText('Se otorga con cariño a', w/2, 300);
+  ctx.fillStyle = '#a2455f'; ctx.font = '250px "Great Vibes", cursive'; ctx.fillText(name, w/2, 520);
+  ctx.fillStyle = '#4a2a3a'; ctx.font = '500 44px "Cormorant Garamond", Georgia, serif';
+  ctx.fillText('por su elegancia, su constancia y su manera de bailar,', w/2, 640); ctx.fillText('y por hacer más lindas estas semanas de conversación.', w/2, 705);
+  ctx.beginPath(); ctx.arc(w/2, 880, 78, 0, Math.PI * 2); const sg = ctx.createRadialGradient(w/2 - 20, 860, 10, w/2, 880, 80); sg.addColorStop(0,'#f8e2a8'); sg.addColorStop(1,'#c9a24f'); ctx.fillStyle = sg; ctx.fill(); ctx.strokeStyle = '#b88b3d'; ctx.lineWidth = 5; ctx.stroke();
+  drawSwan(ctx, w/2 - 58 * .9, 856, .9, '#fffaf2', 1);
+  ctx.fillStyle = '#6a5a70'; ctx.font = 'italic 500 38px "Cormorant Garamond", Georgia, serif'; ctx.textAlign = 'left'; ctx.fillText('Diciembre de 2026', 150, 950);
+  ctx.strokeStyle = '#b88b3d'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(150,970); ctx.lineTo(560,970); ctx.stroke();
+  ctx.textAlign = 'right'; ctx.fillStyle = '#a2455f'; ctx.font = '76px "Great Vibes", cursive'; ctx.fillText(firma, w - 150, 945);
+  ctx.beginPath(); ctx.moveTo(w - 560, 970); ctx.lineTo(w - 150, 970); ctx.stroke();
+}
+function drawTicket(cv, sel){
+  const w = 1200, h = 500; cv.width = w; cv.height = h; const ctx = cv.getContext('2d');
+  const g = ctx.createLinearGradient(0,0,w,h); g.addColorStop(0,'#fff6e0'); g.addColorStop(1,'#f6dcc0'); ctx.fillStyle = g;
+  ctx.beginPath(); ctx.roundRect(10,10,w-20,h-20,34); ctx.fill(); ctx.strokeStyle = '#d9b96e'; ctx.lineWidth = 8; ctx.stroke();
+  ctx.strokeStyle = '#b88b3d'; ctx.lineWidth = 4; ctx.setLineDash([14,12]); ctx.beginPath(); ctx.moveTo(960,26); ctx.lineTo(960,h-26); ctx.stroke(); ctx.setLineDash([]);
+  [[960,10],[960,h-10]].forEach(([x,y]) => { ctx.beginPath(); ctx.arc(x,y,24,0,Math.PI*2); ctx.fillStyle = '#e8d9c6'; ctx.fill(); ctx.strokeStyle = '#d9b96e'; ctx.lineWidth = 6; ctx.stroke(); });
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = '#9a6b2f'; ctx.font = '700 22px Lato, sans-serif'; if ('letterSpacing' in ctx) ctx.letterSpacing = '6px'; ctx.fillText('TEATRO DE LOS CISNES', 70, 90); if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+  ctx.fillStyle = '#a2455f'; ctx.font = '110px "Great Vibes", cursive'; ctx.fillText('Una función para dos', 70, 205);
+  ctx.fillStyle = '#4a2a3a'; ctx.font = '600 38px "Cormorant Garamond", Georgia, serif'; ctx.fillText('Para ' + CONFIG.nombre + ' · Admite 1 + 1', 70, 282);
+  ctx.font = '500 30px "Cormorant Garamond", Georgia, serif';
+  ctx.fillText('Plan: ' + (sel.plan || 'a elegir'), 70, 345); ctx.fillText('Cuándo: ' + (sel.cuando || 'a elegir'), 70, 388); ctx.fillText('Dónde: ' + (sel.donde || 'a elegir'), 70, 431);
+  ctx.save(); ctx.translate(1080, h/2); ctx.rotate(-Math.PI/2); ctx.textAlign = 'center'; ctx.fillStyle = '#a2455f'; ctx.font = '600 54px "Cormorant Garamond", Georgia, serif'; ctx.fillText('N.º 0001', 0, 0); ctx.restore();
+}
+
+/* ---------- Calendario ---------- */
+function renderGrid(){
+  const g = $('#grid'), op = opened(), t = today(); g.innerHTML = '';
+  for (let day = CONFIG.primerDia; day <= CONFIG.ultimoDia; day++){
+    const act = ACTS.find(a => a[0] === day);
+    if (act){ const h = document.createElement('div'); h.className = 'act'; h.innerHTML = `<span>${act[2]}</span><b>${act[3]}</b>`; g.appendChild(h); }
+    const d = DAYS[day], un = isUnlocked(day), isOp = op.includes(day), gift = isGift(d.tipo);
+    const isToday = !PREVIEW && t.y === CONFIG.year && t.m === 12 && t.d === day;
+    const b = document.createElement('button');
+    b.className = 'cell' + (un ? '' : ' locked') + (isOp ? ' opened' : '') + (isToday ? ' today' : '') + (gift || d.tipo === 'carta' ? ' gift' : '') + (d.estrella ? ' special' : '');
+    b.setAttribute('aria-label', `Día ${day} de diciembre${gift ? ', regalo' : ''}. ${un ? (isOp ? 'Ya abierta' : 'Disponible') : 'Bloqueada'}`);
+    b.innerHTML = `<span class="n">${day}</span><span class="ic" aria-hidden="true">${un ? ICON[d.tipo] : '🔒'}</span><span class="mes${gift ? ' gold' : ''}">${gift ? (d.estrella ? 'especial' : 'regalo') : 'dic'}</span>`;
+    b.addEventListener('click', () => {
+      if (!isUnlocked(day)){ b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); toast(`Todavía no, paciencia 🩰 Se abre el ${day} de diciembre`); return; }
+      openModal(day);
+    });
+    g.appendChild(b);
+  }
+  const c = unlockedCount(), pct = Math.round(c / TOTAL * 100);
+  const gTot = Object.values(DAYS).filter(x => isGift(x.tipo)).length;
+  const gOpen = op.filter(x => DAYS[x] && isGift(DAYS[x].tipo)).length;
+  $('#pbar').style.width = pct + '%';
+  $('#ptxt').textContent = c === 0 ? 'El telón aún no se abre' : `Día ${c} de ${TOTAL} · Regalos abiertos: ${gOpen} de ${gTot}`;
+  const n = $('#note'), nx = CONFIG.primerDia + c;
+  if (c === 0) n.textContent = 'Todo está listo, solo falta que llegue el día 🩰';
+  else if (c < TOTAL && !PREVIEW) n.textContent = isGift(DAYS[nx].tipo) ? 'Mañana te espera un regalo 🎁' : 'Mañana habrá una sorpresa más';
+  else if (c >= TOTAL) n.textContent = 'Ya están todas las casillas disponibles 🌷';
+  else n.textContent = '';
+}
+function updateCount(){
+  const el = $('#count'); if (PREVIEW || unlockedCount() > 0){ el.innerHTML = ''; return; }
+  const t = today();
+  if (t.sim){ el.textContent = `Se abre el ${CONFIG.primerDia} de diciembre`; return; }
+  const ms = new Date(CONFIG.year, 11, CONFIG.primerDia) - new Date();
+  if (ms <= 0){ el.textContent = ''; return; }
+  const h = Math.floor(ms/3600000), m = Math.floor(ms%3600000/60000), dd = Math.floor(h/24);
+  el.textContent = dd >= 1 ? `El telón se abre en ${dd} día${dd>1?'s':''} y ${h%24} h` : `El telón se abre en ${h} h ${String(m).padStart(2,'0')} min`;
+}
+
+/* ---------- Arranque ---------- */
+function init(){
+  document.title = `Lago de los cisnes · Para ${CONFIG.nombre}`;
+  $('#wSub').textContent = `Un calendario para ${CONFIG.nombre}`;
+  $('#hTitle').textContent = `Para ${CONFIG.nombre}`;
+  $('#foot').textContent = `— ${CONFIG.firma}`;
+  $('#chand').innerHTML = chandelierSVG();
+  $('#swanA').innerHTML = swanSVG(); $('#swanB').innerHTML = swanSVG('#f3eefa');
+  /* estrellas y pétalos */
+  const r = rng(11), st = $('#stars'); let h = '';
+  for (let i=0;i<46;i++) h += `<i class="star" style="left:${(r()*100).toFixed(1)}%;top:${(r()*70).toFixed(1)}%;animation-delay:${(r()*4).toFixed(1)}s;animation-duration:${(3+r()*3).toFixed(1)}s"></i>`;
+  st.innerHTML = h;
+  let p = ''; for (let i=0;i<16;i++) p += `<i class="petal" style="left:${(r()*100).toFixed(1)}%;--dx:${(r()*140-70).toFixed(0)}px;animation-duration:${(11+r()*12).toFixed(1)}s;animation-delay:${(-r()*20).toFixed(1)}s;transform:scale(${(.7+r()*.7).toFixed(2)})"></i>`;
+  $('#petals').innerHTML = p;
+  $('#openBtn').addEventListener('click', () => {
+    $('#welcome').classList.add('open'); $('#app').classList.add('show');
+    setTimeout(() => $('#welcome').remove(), 2700);
+  });
+  $('#musicBtn').addEventListener('click', () => Music.toggle());
+  renderGrid(); updateCount(); setInterval(updateCount, 30000);
+  $('#openBtn').focus({preventScroll:true});
+}
+init();
+</script>
+</body>
+</html>
